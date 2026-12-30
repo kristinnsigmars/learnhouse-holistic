@@ -19,6 +19,7 @@ def _config(
     allowed_regexp: str = r"^https?://acme\.test$",
     frontend_domain: str = "app.example.com",
     domain: str = "example.com",
+    development_mode: bool = False,
 ):
     return SimpleNamespace(
         hosting_config=SimpleNamespace(
@@ -26,7 +27,8 @@ def _config(
             allowed_regexp=allowed_regexp,
             frontend_domain=frontend_domain,
             domain=domain,
-        )
+        ),
+        general_config=SimpleNamespace(development_mode=development_mode),
     )
 
 
@@ -40,7 +42,7 @@ class TestGetCorsOriginRegex:
             assert re.fullmatch(regex, "https://app.example.com")
             assert re.fullmatch(regex, "https://example.com")
             assert re.fullmatch(regex, "https://www.app.example.com")
-            assert re.fullmatch(regex, "http://localhost:3000")
+            assert not re.fullmatch(regex, "http://localhost:3000")
             assert not re.fullmatch(regex, "https://evil.example.org")
 
     def test_single_tenancy_falls_back_to_localhost_when_unconfigured(self):
@@ -105,8 +107,17 @@ class TestSingleTenancyRegex:
     def test_accepts_configured_https_domain(self):
         assert self._matches("https://app.example.com")
 
-    def test_accepts_http_localhost_with_port(self):
-        assert self._matches("http://localhost:3000")
+    def test_rejects_localhost_in_production(self):
+        assert not self._matches("http://localhost:3000")
+        assert not self._matches("http://127.0.0.1:3000")
+
+    def test_accepts_localhost_in_development_mode(self):
+        with patch(
+            "src.core.middleware.cors.get_learnhouse_config",
+            return_value=_config("single", development_mode=True),
+        ):
+            regex = get_cors_origin_regex()
+        assert re.fullmatch(regex, "http://localhost:3000")
 
     def test_accepts_configured_host_with_port(self):
         assert self._matches("https://app.example.com:8443")

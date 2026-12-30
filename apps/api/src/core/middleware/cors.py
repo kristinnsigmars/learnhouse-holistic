@@ -29,8 +29,8 @@ def _single_tenancy_origin_regex(config) -> str:
     Reflecting any origin back with ``allow_credentials=True`` lets a malicious
     site make authenticated cross-origin requests (S25). In single mode we
     therefore only allow the operator's configured frontend/domain host(s)
-    (with or without a ``www.`` prefix, any scheme/port), plus localhost as a
-    fallback so local/dev flows keep working.
+    (with or without a ``www.`` prefix, any scheme/port). Localhost is allowed
+    only in development mode, or when no host is configured at all.
     """
     hosts = set()
     for cfg_value in (
@@ -51,9 +51,9 @@ def _single_tenancy_origin_regex(config) -> str:
     host_alternation = "|".join(
         rf"(?:www\.)?{re.escape(h)}" for h in sorted(hosts)
     )
-    return (
-        rf"^https?://(?:{host_alternation}|localhost|127\.0\.0\.1)(:\d+)?$"
-    )
+    # holistic: local origins are only trusted in development mode.
+    local = r"|localhost|127\.0\.0\.1" if config.general_config.development_mode else ""
+    return rf"^https?://(?:{host_alternation}{local})(:\d+)?$"
 
 
 _CATCH_ALL_PROBE = "https://unrelated.invalid"
