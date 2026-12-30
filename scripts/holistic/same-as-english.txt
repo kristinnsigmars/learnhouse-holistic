@@ -1,0 +1,1 @@
+# Dotted keys whose Icelandic is the same as the English (brand names, "OK", "PDF", "URL").
