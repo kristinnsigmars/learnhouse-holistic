@@ -29,6 +29,7 @@ const SAME_ORIGIN_EMBED_HOSTS = [
   'emgithub.com',
   'twitter.com',
   'x.com',
+  'mediadelivery.net',
 ]
 
 /** The sandbox value to force on an iframe with this src. */

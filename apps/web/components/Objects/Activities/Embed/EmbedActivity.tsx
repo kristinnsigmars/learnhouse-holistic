@@ -12,7 +12,7 @@ import { useTranslation } from 'react-i18next'
 
 // Video hosts letterbox well at 16:9; documents, forms and slides are made for
 // a taller frame, which matters on a portrait phone.
-const VIDEO_EMBED = /(youtube(-nocookie)?\.com|youtu\.be|vimeo\.com|loom\.com|wistia\.(com|net)|dailymotion\.com)/i
+const VIDEO_EMBED = /(youtube(-nocookie)?\.com|youtu\.be|vimeo\.com|loom\.com|wistia\.(com|net)|dailymotion\.com|mediadelivery\.net)/i
 
 interface EmbedActivityProps {
   activity: any

@@ -10,6 +10,7 @@ import { CourseContext } from '@components/Contexts/CourseContext'
 import { useLHSession } from '@components/Contexts/LHSessionContext'
 import { getBlockPosterUrl } from '@services/media/media'
 import { sanitizeEmbedCode, urlEmbedSandboxFor } from '@/lib/media/embedSanitize'
+import { isBunnyEmbed } from '@/lib/media/bunny'
 import { cn } from '@/lib/utils'
 import { useTranslation } from 'react-i18next'
 import { buttonClass } from '@components/Dashboard/Shared/DashKit/buttons'
@@ -82,7 +83,7 @@ const MemoizedEmbed = React.memo(({ embedUrl, sanitizedEmbedCode, embedType, pro
         className="w-full h-full rounded-lg"
         frameBorder="0"
         allowFullScreen
-        allow={provider ? 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture' : undefined}
+        allow={provider || isBunnyEmbed(processedUrl) ? 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture' : undefined}
         sandbox={urlEmbedSandboxFor(processedUrl, typeof window !== 'undefined' ? window.location.origin : undefined)}
       />
     )
