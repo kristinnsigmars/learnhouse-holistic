@@ -37,7 +37,7 @@
     return (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
   }
 
-  var code = String(detect() || 'en').split('-')[0].toLowerCase();
+  var code = 'is'; // holistic: the interface is always Icelandic.
   var dir = RTL[code] ? 'rtl' : 'ltr';
 
   var el = document.documentElement;

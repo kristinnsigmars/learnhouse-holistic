@@ -8,12 +8,10 @@ import { readFileSync } from "node:fs";
 const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 
 describe("cookie access in sandboxed frames", () => {
-  test("i18n leaves the cookie detector out when cookies can't be read", () => {
+  // holistic: the language is fixed, so i18n has no detector and no cookie use.
+  test("i18n init reads no cookies", () => {
     const src = read("../lib/i18n.ts");
-    expect(src).toMatch(/function cookiesReadable\(\): boolean \{[\s\S]*?try \{\s*void document\.cookie\s*return true\s*\} catch \{\s*return false/);
-    expect(src).toMatch(/order: canUseCookies\s*\?\s*\['localStorage', 'cookie',/);
-    expect(src).toMatch(/: \['localStorage', 'querystring', 'navigator', 'path', 'subdomain'\]/);
-    expect(src).toMatch(/caches: canUseCookies \? \['localStorage', 'cookie'\] : \['localStorage'\]/);
+    expect(src).not.toMatch(/document\.cookie|LanguageDetector/);
   });
 
   for (const file of ["../public/dir-init.js", "../lib/direction.ts"]) {

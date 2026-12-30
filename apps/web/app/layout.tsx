@@ -76,12 +76,12 @@ export default async function RootLayout({
   setServerDeploymentMode(deploymentMode)
   // `dir` is deliberately absent from the <html> below. React only reconciles
   // attributes present in its virtual tree, so leaving it out means React never
-  // clobbers what dir-init.js wrote before paint. `lang="en"` stays as the
-  // no-JS baseline for crawlers; the script overwrites it for everyone else.
+  // clobbers what dir-init.js wrote before paint. holistic: the interface is
+  // Icelandic, so `lang="is"` here and in dir-init.js.
   return (
     <html
       className={`${wixMadeforText.variable} ${tajawal.variable}`}
-      lang="en"
+      lang="is"
       data-lh-mode={deploymentMode}
       suppressHydrationWarning
     >

@@ -8,6 +8,7 @@
  */
 
 import dayjs from 'dayjs'
+import 'dayjs/locale/is'
 import relativeTime from 'dayjs/plugin/relativeTime'
 import { baseCode } from './direction'
 import { intlLocale, parseApiDate } from './intl'
@@ -15,6 +16,8 @@ import { intlLocale, parseApiDate } from './intl'
 export { canonicalTag, intlLocale, parseApiDate } from './intl'
 
 dayjs.extend(relativeTime)
+// holistic: the interface is always Icelandic.
+dayjs.locale('is')
 
 /** Mirrors LOCALE_LOADERS in lib/i18n.ts. English is dayjs's built-in default. */
 const DAYJS_LOCALES: Record<string, () => Promise<unknown>> = {
@@ -26,6 +29,7 @@ const DAYJS_LOCALES: Record<string, () => Promise<unknown>> = {
   fr: () => import('dayjs/locale/fr'),
   hi: () => import('dayjs/locale/hi'),
   id: () => import('dayjs/locale/id'),
+  is: () => import('dayjs/locale/is'),
   it: () => import('dayjs/locale/it'),
   ja: () => import('dayjs/locale/ja'),
   ko: () => import('dayjs/locale/ko'),

@@ -1,39 +1,18 @@
 'use client'
 
 import i18n from 'i18next';
-import { initReactI18next } from 'react-i18next';
-import LanguageDetector from 'i18next-browser-languagedetector';
+import { initReactI18next, setI18n } from 'react-i18next';
 // English is split in two at build time (scripts/split-en-locale.js, run from
 // next.config.js): the strings public and learner pages can render ship with
 // every page, the admin-only ones load when the dashboard, editor or
 // backoffice opens (loadAdminStrings below).
 import enCore from '../locales/generated/en.core.json';
+import isStrings from '../locales/holistic/is.json';
 import { EDITION_LOCALES } from '@ee/locales';
-import { canonicalTag, loadDateLocale } from './format';
+import { loadDateLocale } from './format';
 
-const LOCALE_LOADERS: Record<string, () => Promise<{ default: any }>> = {
-  fr: () => import('../locales/fr.json'),
-  de: () => import('../locales/de.json'),
-  es: () => import('../locales/es.json'),
-  ar: () => import('../locales/ar.json'),
-  ja: () => import('../locales/ja.json'),
-  pt: () => import('../locales/pt.json'),
-  ru: () => import('../locales/ru.json'),
-  zh: () => import('../locales/zh.json'),
-  hi: () => import('../locales/hi.json'),
-  ko: () => import('../locales/ko.json'),
-  it: () => import('../locales/it.json'),
-  tr: () => import('../locales/tr.json'),
-  vi: () => import('../locales/vi.json'),
-  id: () => import('../locales/id.json'),
-  pl: () => import('../locales/pl.json'),
-  uk: () => import('../locales/uk.json'),
-  nl: () => import('../locales/nl.json'),
-  th: () => import('../locales/th.json'),
-  bn: () => import('../locales/bn.json'),
-  fa: () => import('../locales/fa.json'),
-  sk: () => import('../locales/sk.json'),
-};
+// holistic: no lazily loaded languages. Icelandic is bundled (see `resources`).
+const LOCALE_LOADERS: Record<string, () => Promise<{ default: any }>> = {};
 
 // The server keeps every English string: it renders the admin areas too, and
 // nothing it loads reaches the browser. Next compiles `typeof window` to a
@@ -43,13 +22,15 @@ const enStrings: Record<string, unknown> =
     ? require('../locales/generated/en.full.json')
     : enCore
 
-// Only bundle English; lazy-load all other locales on demand
+// holistic: Icelandic is bundled and forced; English stays as the fallback
+// for every key is.json does not carry (the studio's strings).
 const resources = {
   en: { common: enStrings },
+  is: { common: isStrings as Record<string, unknown> },
 };
 
-// The server always renders English (it can't read the visitor's
-// localStorage pick). If a locale bundle lands before React hydrates, the first
+// holistic: server and browser both start in Icelandic, so the queue below only
+// matters for the admin strings. Upstream's note: the server renders English. If a locale bundle lands before React hydrates, the first
 // client render is in that language and hydration fails (React #418), which
 // throws away the server HTML. So bundles that arrive before hydration wait
 // here until I18nProvider has mounted (markHydrated) and the browser is idle:
@@ -152,25 +133,11 @@ export function adminStringsReady(): boolean {
   return adminStringsLoaded
 }
 
-// A sandboxed iframe without allow-same-origin throws on any document.cookie
-// access, and the detector's cookie lookup doesn't catch it: i18n init failed
-// and embedded pages rendered nothing. Leave cookies out when they can't be read.
-function cookiesReadable(): boolean {
-  if (typeof document === 'undefined') return true
-  try {
-    void document.cookie
-    return true
-  } catch {
-    return false
-  }
-}
-const canUseCookies = cookiesReadable()
-
 i18n
-  .use(LanguageDetector)
   .use(initReactI18next)
   .init({
     resources,
+    lng: 'is',
     fallbackLng: 'en',
     ns: ['common'],
     defaultNS: 'common',
@@ -185,16 +152,6 @@ i18n
       if (!adminStringsLoaded) void loadAdminStrings()
       return (defaultValue ?? key) as string
     },
-    detection: {
-      order: canUseCookies
-        ? ['localStorage', 'cookie', 'querystring', 'navigator', 'path', 'subdomain']
-        : ['localStorage', 'querystring', 'navigator', 'path', 'subdomain'],
-      caches: canUseCookies ? ['localStorage', 'cookie'] : ['localStorage'],
-      lookupLocalStorage: 'i18nextLng',
-      lookupCookie: 'i18next',
-      // Discard bad candidates so detection can continue to the next source.
-      convertDetectedLanguage: (lng) => canonicalTag(lng, ''),
-    },
     react: {
       useSuspense: false,
       // Non-English bundles arrive after the first render (see loadLocale).
@@ -206,28 +163,28 @@ i18n
     }
   });
 
-// Load the detected language if it's not English. Rendering doesn't wait for
-// it: English shows first and useTranslation consumers re-render when the
-// bundle is added (bindI18nStore above). The promise is exported for callers
-// that need the translations in place before acting.
-// The date locale rides along: dayjs keeps its own registry, and without this
-// every "2 hours ago" renders in English no matter the language.
+// The `is` strings are already bundled, so this resolves at once; only the date
+// locale is loaded. Exported for callers that need both in place before acting.
 export const initialLocaleReady = Promise.all([
   loadLocale(i18n.language.split('-')[0]),
   loadDateLocale(i18n.language),
 ]).then(() => undefined);
 
-/**
- * Switch language safely: preloads the bundle before switching
- * so the UI never flashes English as a fallback.
- */
-/** Every UI language the app ships. */
-export const SUPPORTED_LANGUAGES = ['en', ...Object.keys(LOCALE_LOADERS)]
+/** Every UI language the app ships. holistic: Icelandic only. */
+export const SUPPORTED_LANGUAGES = ['is']
 
-export async function changeLanguage(lng: string) {
-  const locale = canonicalTag(lng)
-  await Promise.all([loadLocale(locale), loadDateLocale(locale)])
-  return i18n.changeLanguage(locale)
+/** holistic: the language is fixed. Kept so callers (pickers, OrgLanguageSync) need no change. */
+export async function changeLanguage(_lng: string) {
+  return Promise.resolve()
 }
+
+/**
+ * holistic: the studio (dash, editor, backoffice) stays English. A clone shares
+ * the resource store, so loadAdminStrings() feeds it too.
+ */
+export const adminI18n = i18n.cloneInstance({ lng: 'en' })
+// Keep react-i18next's global instance on the learner one, whatever cloning
+// does, or every learner page would turn English.
+setI18n(i18n)
 
 export default i18n;

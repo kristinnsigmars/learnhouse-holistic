@@ -1,8 +1,9 @@
 'use client'
 
 import React, { Suspense, use } from 'react'
+import { I18nextProvider } from 'react-i18next'
 import PageLoading from '@components/Objects/Loaders/PageLoading'
-import { loadAdminStrings } from '@/lib/i18n'
+import { adminI18n, loadAdminStrings } from '@/lib/i18n'
 
 function WaitForAdminStrings({ children }: { children: React.ReactNode }) {
   use(loadAdminStrings())
@@ -24,8 +25,11 @@ function WaitForAdminStrings({ children }: { children: React.ReactNode }) {
  */
 export default function AdminStrings({ children }: { children: React.ReactNode }) {
   return (
-    <Suspense fallback={<PageLoading />}>
-      <WaitForAdminStrings>{children}</WaitForAdminStrings>
-    </Suspense>
+    // holistic: the studio renders English; learners' pages are Icelandic.
+    <I18nextProvider i18n={adminI18n}>
+      <Suspense fallback={<PageLoading />}>
+        <WaitForAdminStrings>{children}</WaitForAdminStrings>
+      </Suspense>
+    </I18nextProvider>
   )
 }
