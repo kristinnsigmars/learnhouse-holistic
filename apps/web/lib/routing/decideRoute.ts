@@ -313,6 +313,19 @@ export async function decideRoute(
   if (AUTH_PATHS.includes(pathname)) {
     const hasSession = !!req.cookie('LH_session')
 
+    // holistic: learners have no password here. Send them to Mínar síður, which
+    // signs them in and bounces them back through a one-time link. Staff use ?staff=1.
+    const holisticLogin = process.env.HOLISTIC_LOGIN_REDIRECT_URL
+    if (
+      holisticLogin &&
+      !hasSession &&
+      ['/login', '/signup', '/forgot'].includes(pathname) &&
+      !req.searchParams.has('mfa_token') &&
+      !req.searchParams.has('staff')
+    ) {
+      return { kind: 'redirect', url: holisticLogin, status: 307 }
+    }
+
     // A logged-in user has no business on /login, so bounce them to the hub (the
     // page itself re-verifies, so this is a best-effort UX shortcut). Not when
     // they arrive with a pending second factor: a sign-in link for another
@@ -349,6 +362,16 @@ export async function decideRoute(
       orgCookies: resolved,
       instanceCookies: true,
     }
+  }
+
+  // holistic: password, two-step login and account deletion are not for learners
+  // (two-step login would break one-click entry). Staff use ?staff=1.
+  if (
+    process.env.HOLISTIC_LOGIN_REDIRECT_URL &&
+    pathname === '/account/security' &&
+    !req.searchParams.has('staff')
+  ) {
+    return { kind: 'redirect', url: abs('/account/profile', req.url), status: 307 }
   }
 
   // -------------------------------------------------------------------------
