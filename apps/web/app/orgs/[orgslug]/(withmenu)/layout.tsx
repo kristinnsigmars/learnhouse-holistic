@@ -43,6 +43,15 @@ function OrgFooter() {
         {/* Shown by the "centered" footer style only (styles/theme.css). */}
         <span className="lh-org-footer-name lh-t-heading hidden text-lg font-semibold text-gray-800">{org?.name}</span>
         {footerText && <p className="text-sm text-gray-500">{footerText}</p>}
+        {/* holistic: AGPL-3.0 section 13, offer the running source to users. */}
+        <a
+          href="https://github.com/kristinnsigmars/learnhouse-holistic"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-sm text-gray-500 underline"
+        >
+          Frumkóði (AGPL-3.0)
+        </a>
         {showWatermark && (
           <Link href="https://learnhouse.app" target="_blank" rel="noopener noreferrer">
             <Image
