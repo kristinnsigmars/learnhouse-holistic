@@ -52,10 +52,10 @@ describe("single tenancy", () => {
     expect(new URL(rewrite(res)).pathname).toBe("/orgs/default/account/general");
   });
 
-  test("a signed-in visitor on /signup stays on the join screen", async () => {
+  // holistic: there is no sign-up or join screen.
+  test("a signed-in visitor on /signup goes to the members login", async () => {
     const res = await get("/signup", "LH_session=1");
-    expect(location(res)).toBeNull();
-    expect(new URL(rewrite(res)).pathname).toBe("/auth/signup");
+    expect(location(res)).toBe("https://holistic.is/minar-sidur/innskraning/");
   });
 
   test("a signed-in visitor on /login goes to the org", async () => {

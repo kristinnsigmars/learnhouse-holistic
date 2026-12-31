@@ -285,7 +285,7 @@ describe("call sites", () => {
   });
 
   test("Google entry points go through the cookie helper (which clears first)", () => {
-    for (const p of ["../app/auth/login/login.tsx", "../app/auth/signup/OpenSignup.tsx", "../app/auth/signup/InviteLinkSignup.tsx"]) {
+    for (const p of ["../app/auth/signup/OpenSignup.tsx", "../app/auth/signup/InviteLinkSignup.tsx"]) {
       const src = read(p);
       expect(src).toContain("setOAuthContextCookies(");
       expect(src).not.toContain("document.cookie = `LH_oauth_");

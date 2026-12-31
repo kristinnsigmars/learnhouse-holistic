@@ -31,10 +31,11 @@ afterAll(() => {
 const { default: proxy } = await import("../proxy.ts");
 
 describe("enterprise multi tenancy", () => {
-  test("signed-in /signup on the apex goes to the org picker", async () => {
+  // holistic: there is no sign-up.
+  test("signed-in /signup on the apex goes to the members login", async () => {
     const res = await proxy(
       new NextRequest("https://corp.test/signup", { headers: { host: "corp.test", cookie: "LH_session=1" } }),
     );
-    expect(res.headers.get("location")).toBe("https://corp.test/home");
+    expect(res.headers.get("location")).toBe("https://holistic.is/minar-sidur/innskraning/");
   });
 });

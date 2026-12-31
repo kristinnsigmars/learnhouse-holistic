@@ -297,18 +297,12 @@ function MobileMoreSheet({
               <CaretRight size={14} weight="bold" className="text-neutral-300 rtl:rotate-180" />
             </Link>
           ) : (
-            <div className="mx-3 grid grid-cols-2 gap-2">
+            <div className="mx-3 grid gap-2">
               <Link
                 href={getUriWithOrg(orgslug, '/login')}
                 className="lh-press flex h-12 items-center justify-center rounded-xl bg-neutral-100 text-[15px] font-semibold text-neutral-900"
               >
                 {t('auth.login')}
-              </Link>
-              <Link
-                href={getUriWithOrg(orgslug, '/signup')}
-                className="lh-press flex h-12 items-center justify-center rounded-xl bg-neutral-900 text-[15px] font-semibold text-white"
-              >
-                {t('auth.sign_up')}
               </Link>
             </div>
           )}

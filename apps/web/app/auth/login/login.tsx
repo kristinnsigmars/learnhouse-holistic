@@ -17,25 +17,21 @@ import { defaultPostAuthPath } from '@services/auth/redirects'
 import AuthLayout from '@components/Auth/AuthLayout'
 import {
   AUTH_INPUT,
-  AUTH_LINK,
   AUTH_TEXT_BUTTON,
   AuthButton,
   AuthDivider,
   AuthFieldError,
-  AuthFootnote,
   AuthHeading,
   AuthLabel,
   AuthNotice,
   AuthProviderButton,
   AuthStatus,
-  GoogleMark,
 } from '@components/Auth/AuthUI'
 import TurnstileWidget, { useTurnstileRequired, verifyTurnstileToken, type TurnstileWidgetHandle } from '@components/Auth/TurnstileWidget'
 import { useLHAnalytics, AnalyticsEvent } from '@services/analytics'
 import { getAllowedAuthMethods } from '@services/auth/authMethods'
 import { peekPostAuthNext, takeLoginHint, takePostAuthNext } from '@/lib/auth/signup'
-import { readNextParam, useForwardedNextHref, useForwardedSignupHref } from '@/lib/auth/nextParam'
-import { setOAuthContextCookies } from '@/lib/auth/oauthCookiesClient'
+import { readNextParam, useForwardedNextHref } from '@/lib/auth/nextParam'
 
 interface LoginClientProps {
   org: any
@@ -44,9 +40,7 @@ interface LoginClientProps {
 const LoginClient = (props: LoginClientProps) => {
   const { t } = useTranslation()
   const { signIn, completeMfaLogin, requestMagicLink } = useAuth()
-  // Keep ?next when switching to sign-up (an invitation page is linked as is).
-  const signupHref = useForwardedSignupHref()
-  // ...and through a password reset.
+  // Keep ?next through a password reset.
   const forgotHref = useForwardedNextHref('/forgot')
   const { track } = useLHAnalytics('public')
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -67,10 +61,9 @@ const LoginClient = (props: LoginClientProps) => {
   )
   const passwordAllowed = allowedMethods.has('password')
   const magicLoginAllowed = allowedMethods.has('magic_login')
-  const googleAllowed = allowedMethods.has('google')
   const ssoAllowed = allowedMethods.has('sso')
   // SSO counts only once it is actually configured for the org (ssoEnabled).
-  const hasAlternativeMethods = googleAllowed || magicLoginAllowed || (ssoAllowed && ssoEnabled)
+  const hasAlternativeMethods = magicLoginAllowed || (ssoAllowed && ssoEnabled)
 
 
   // Error state with type information
@@ -240,15 +233,6 @@ const LoginClient = (props: LoginClientProps) => {
       handleMfaSubmit()
     }
   }, [mfaCode, useBackupCode, mfaSubmitting, mfaToken]) // eslint-disable-line
-
-  const handleGoogleSignIn = () => {
-    track(AnalyticsEvent.LoginGoogleClicked)
-    // Store org context in cookies before OAuth redirect. Without an org (the
-    // apex) this clears what an earlier attempt left, so it can't bleed in.
-    setOAuthContextCookies(props.org?.slug ? { orgSlug: props.org.slug, orgId: props.org.id } : {})
-    // Use absolute URL with current origin for custom domain support
-    signIn('google', { callbackUrl: buildCallbackUrl() });
-  };
 
   // Check if SSO is enabled for this organization (requires enterprise plan)
   useEffect(() => {
@@ -798,15 +782,9 @@ const LoginClient = (props: LoginClientProps) => {
             {/* Divider: only earns its place between two sets of options. */}
             {passwordAllowed && hasAlternativeMethods && <AuthDivider />}
 
-            {/* Social & SSO Buttons */}
+            {/* SSO and sign-in link buttons */}
             {hasAlternativeMethods && (
               <div className="flex flex-col gap-2.5">
-                {googleAllowed && (
-                  <AuthProviderButton onClick={handleGoogleSignIn} disabled={isSubmitting} icon={<GoogleMark />}>
-                    {t('auth.sign_in_with_google')}
-                  </AuthProviderButton>
-                )}
-
                 {ssoEnabled && (
                   <AuthProviderButton
                     onClick={handleSSOLogin}
@@ -836,13 +814,6 @@ const LoginClient = (props: LoginClientProps) => {
                 })}
               </AuthNotice>
             )}
-
-            <AuthFootnote>
-              {t('auth.no_account')}{' '}
-              <Link href={signupHref} className={AUTH_LINK}>
-                {t('auth.sign_up')}
-              </Link>
-            </AuthFootnote>
           </div>
         </>
       )}

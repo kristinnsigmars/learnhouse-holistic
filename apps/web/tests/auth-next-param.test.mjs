@@ -38,7 +38,7 @@ describe("call sites", () => {
 
   test("every sign-up prompt on a course sends people back to the course", () => {
     const src = read("../components/Objects/Courses/CourseActions/CoursesActions.tsx");
-    expect(src).toContain("withNextParam('/signup', `/course/${cleanCourseUuid}`)");
+    expect(src).toContain("withNextParam('/login', `/course/${cleanCourseUuid}`)");
     expect(src).not.toContain("getUriWithOrg(orgslug, '/signup')");
   });
 

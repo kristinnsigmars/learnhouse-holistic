@@ -297,10 +297,10 @@ export const OrgMenu = (props: any) => {
                 </>
               ) : session?.status === 'unauthenticated' ? (
                 <Link
-                  href={getUriWithOrg(orgslug, '/signup')}
+                  href={getUriWithOrg(orgslug, '/login')}
                   className={`lh-press rounded-full px-4 py-2 text-sm font-semibold ${colors.signUpBtn}`}
                 >
-                  {t('auth.sign_up')}
+                  {t('auth.login')}
                 </Link>
               ) : null}
             </div>

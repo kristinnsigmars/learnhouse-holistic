@@ -178,7 +178,7 @@ describe("below the outline", () => {
     push.mockClear();
     await mount();
     await click(buttons(slot, START)[0]);
-    expect(push).toHaveBeenCalledWith("/signup?next=%2Fcourse%2Fabc");
+    expect(push).toHaveBeenCalledWith("/login?next=%2Fcourse%2Fabc");
   });
 
   test("continue once started, also in a course the learner bought", async () => {
@@ -201,7 +201,7 @@ describe("below the outline", () => {
   test("nothing when the box asks to join or to buy, or the course is empty", async () => {
     member = false;
     await mount();
-    expect(box.textContent).toContain("courses.join_organization");
+    expect(box.textContent).toContain("courses.join_org_required");
     expect(slot.childElementCount).toBe(0);
     await act(async () => root.unmount());
 

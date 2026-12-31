@@ -103,6 +103,11 @@ const CANONICAL_LOWER = new Set([
   '/home', '/billing', '/new', '/account', '/organizations', '/subscriptions', '/aws-marketplace',
 ])
 
+// holistic: there is no sign-up here. Every form of the sign-up address goes to
+// Mínar síður, which makes the /signup handling further down unreachable.
+const SIGNUP_PATH = /^(\/auth|\/orgs\/[^/]+)?\/signup(\/.*)?$/i
+const HOLISTIC_MEMBERS_LOGIN = 'https://holistic.is/minar-sidur/innskraning/'
+
 const HUB_ROOT_PATHS = ['/home', '/organizations', '/account', '/billing', '/subscriptions', '/new', '/aws-marketplace']
 const AUTH_PATHS = ['/login', '/signup', '/reset', '/forgot', '/verify-email']
 
@@ -129,6 +134,12 @@ export async function decideRoute(
   deps: RouteDeps,
 ): Promise<RouteDecision> {
   const { pathname, search, host: fullhost } = req
+
+  // holistic: no conditions on session, ?staff, invite codes or tenancy.
+  if (SIGNUP_PATH.test(pathname)) {
+    const url = process.env.HOLISTIC_LOGIN_REDIRECT_URL || HOLISTIC_MEMBERS_LOGIN
+    return { kind: 'redirect', url, status: 307 }
+  }
 
   if (pathname !== pathname.toLowerCase() && CANONICAL_LOWER.has(pathname.toLowerCase())) {
     return { kind: 'redirect', url: abs(`${pathname.toLowerCase()}${search}`, req.url), status: 308 }

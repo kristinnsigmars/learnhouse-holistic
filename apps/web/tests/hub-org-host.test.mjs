@@ -106,23 +106,19 @@ describe("hub on the apex", () => {
   });
 });
 
+// holistic: there is no sign-up or join screen on any host.
 describe("signed-in visitor on /signup", () => {
   const session = "LH_session=1";
 
-  test("on the apex goes to create an organization", async () => {
-    const res = await get("platform.test", "/signup", session);
-    expect(location(res)).toBe("https://platform.test/new");
-  });
-
-  test("on a school host stays on the join screen", async () => {
-    const res = await get("acme.platform.test", "/signup", session);
-    expect(location(res)).toBeNull();
-    expect(new URL(rewrite(res)).pathname).toBe("/auth/signup");
-  });
-
-  test("on the apex with an invite code stays on the join screen", async () => {
-    const res = await get("platform.test", "/signup?inviteCode=abc", session);
-    expect(location(res)).toBeNull();
+  test("goes to the members login, with or without an invite code", async () => {
+    for (const [host, path] of [
+      ["platform.test", "/signup"],
+      ["acme.platform.test", "/signup"],
+      ["platform.test", "/signup?inviteCode=X1"],
+    ]) {
+      const res = await get(host, path, session);
+      expect(location(res)).toBe("https://holistic.is/minar-sidur/innskraning/");
+    }
   });
 });
 

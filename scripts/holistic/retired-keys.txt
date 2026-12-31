@@ -22,3 +22,11 @@ common.help_menu.send_feedback
 common.help_menu.sending
 common.help_menu.website
 common.powered_by
+# Sign-up and join links removed from the classroom.
+auth.no_account
+auth.sign_up
+auth.sign_up_to_contribute
+banner.join_organization
+banner.to_access_features
+banner.viewing_as_guest
+courses.join_organization
