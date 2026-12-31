@@ -55,7 +55,7 @@ export function customerKeys() {
   const { splitEnLocale } = createRequire(import.meta.url)(path.join(webDir, 'scripts/split-en-locale.js'))
   const core = Object.keys(flatten(splitEnLocale({ webDir, write: false }).core))
   const time = Object.keys(english()).filter((k) => section(k) === 'time')
-  const pool = [...new Set([...core, ...time])]
+  const pool = [...new Set([...core, ...time, ...readLines('retired-keys.txt')])]
   const tiers = Object.fromEntries(Object.entries(TIERS).map(([tier, sections]) =>
     [tier, pool.filter((k) => sections.includes(section(k))).sort()]))
   const listed = new Set(Object.values(TIERS).flat())

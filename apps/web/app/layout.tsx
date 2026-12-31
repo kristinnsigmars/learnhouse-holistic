@@ -6,7 +6,7 @@ import ImageFallbackGuard from '@components/Utils/ImageFallbackGuard'
 import { Wix_Madefor_Text, Tajawal } from 'next/font/google'
 import { getInstanceMode } from '@lib/saas'
 import { setServerDeploymentMode } from '@services/config/config'
-import { attributionScript, dirInitScript, embedBgScript, runtimeConfigScript, themeInitScript, translateGuardScript } from '@/lib/headScripts'
+import { dirInitScript, embedBgScript, runtimeConfigScript, themeInitScript, translateGuardScript } from '@/lib/headScripts'
 import { softwareNotice } from '@/lib/copyright'
 
 // A blocking head script, inline when its source could be read, else the
@@ -60,7 +60,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   appleWebApp: { capable: true, statusBarStyle: 'default' },
   formatDetection: { telephone: false },
-  generator: 'LearnHouse',
+  generator: 'Holistic',
 }
 
 export default async function RootLayout({
@@ -93,8 +93,7 @@ export default async function RootLayout({
             dark (manual only, never the OS), so dark never flashes white;
             runtime-config must define window.__RUNTIME_CONFIG__ before any
             app JS; embed-bg paints embed routes dark before first paint;
-            translate-guard keeps browser page translation from crashing React;
-            attribution keeps the community edition's badge on public pages.
+            translate-guard keeps browser page translation from crashing React.
             Inlined (see lib/headScripts.ts): as separate <script src> they were
             blocking round trips each before the first paint. A file that can't be
             read falls back to the old synchronous tag, same order. */}
@@ -103,7 +102,6 @@ export default async function RootLayout({
         <HeadScript file="/runtime-config.js" text={runtimeConfigScript()} />
         <HeadScript file="/embed-bg.js" text={embedBgScript()} />
         <HeadScript file="/translate-guard.js" text={translateGuardScript()} />
-        <HeadScript file="/attribution.js" text={attributionScript()} />
       </head>
       <body suppressHydrationWarning>
         <Providers>

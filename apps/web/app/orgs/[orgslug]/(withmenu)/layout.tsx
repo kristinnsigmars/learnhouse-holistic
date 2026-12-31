@@ -24,18 +24,15 @@ const CompanySpaceBar = dynamic(() => import('@ee/components/Companies/CompanySp
 // page has loaded instead of in, or alongside, its first download, and only
 // for signed-in members of an org with messaging (the gate is tiny).
 import ChatDockGate from '@components/Messaging/Dock/ChatDockGate'
-import Image from 'next/image'
 import Link from 'next/link'
 import { PageViewTracker } from '@components/Analytics/PageViewTracker'
 import { usePathname, useSearchParams } from 'next/navigation'
-import { useShowLearnHouseBranding } from '@components/Hooks/useLearnHouseBranding'
 import { themeFontsHref, themeRootProps } from '@/lib/theme/orgTheme'
 import { useOrgTheme } from '@/lib/theme/useOrgTheme'
 
 function OrgFooter() {
   const org = useOrg() as any
   const footerText = org?.config?.config?.customization?.general?.footer_text || org?.config?.config?.general?.footer_text || ''
-  const showWatermark = useShowLearnHouseBranding()
 
   return (
     <footer className="lh-org-footer w-full py-8 mt-12">
@@ -43,27 +40,10 @@ function OrgFooter() {
         {/* Shown by the "centered" footer style only (styles/theme.css). */}
         <span className="lh-org-footer-name lh-t-heading hidden text-lg font-semibold text-gray-800">{org?.name}</span>
         {footerText && <p className="text-sm text-gray-500">{footerText}</p>}
-        {/* holistic: AGPL-3.0 section 13, offer the running source to users. */}
-        <a
-          href="https://github.com/kristinnsigmars/learnhouse-holistic"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-sm text-gray-500 underline"
-        >
-          Frumkóði (AGPL-3.0)
-        </a>
-        {showWatermark && (
-          <Link href="https://learnhouse.app" target="_blank" rel="noopener noreferrer">
-            <Image
-              src="/lrn.svg"
-              alt="LearnHouse"
-              width={24}
-              height={24}
-              style={{ height: 'auto' }}
-              className="opacity-15 hover:opacity-40 transition-opacity duration-300 cursor-pointer"
-            />
-          </Link>
-        )}
+        {/* holistic: legal notices and the source offer (AGPL-3.0 sections 5 and 13). */}
+        <Link href="/legal" className="text-xs text-gray-500 underline">
+          Frumkóði og leyfi
+        </Link>
       </div>
     </footer>
   )

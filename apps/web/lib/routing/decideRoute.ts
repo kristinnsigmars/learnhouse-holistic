@@ -134,6 +134,11 @@ export async function decideRoute(
     return { kind: 'redirect', url: abs(`${pathname.toLowerCase()}${search}`, req.url), status: 308 }
   }
 
+  // holistic: the legal notice page is public and belongs to no org.
+  if (pathname === '/legal') {
+    return { kind: 'rewrite', url: abs('/legal', req.url) }
+  }
+
   // -------------------------------------------------------------------------
   // 0. License lock (self-hosted EE). Every page but the login page becomes
   //    the lock screen. Rides the cached /instance/info, so it costs nothing

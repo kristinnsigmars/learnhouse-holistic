@@ -80,25 +80,6 @@ export default function AuthBrandingPanel({ org, welcomeText, title, subtitle }:
           </div>
         ) : (
           <>
-            {/* LearnHouse mark, never on white-label plans. */}
-            {!isWhiteLabel && (
-              <Link
-                href="https://learnhouse.app"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LearnHouse"
-                className="w-fit rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
-              >
-                <img
-                  src="/lrn.svg"
-                  alt=""
-                  width={22}
-                  height={22}
-                  className={cn('transition-opacity', light ? 'invert opacity-50 hover:opacity-80' : 'opacity-40 hover:opacity-70')}
-                />
-              </Link>
-            )}
-
             <div className="flex flex-1 items-center justify-center">
               <div className={cn('flex max-w-sm flex-col items-center text-center', light ? 'text-white' : 'text-neutral-900')}>
                 <Link
@@ -111,7 +92,7 @@ export default function AuthBrandingPanel({ org, welcomeText, title, subtitle }:
                     initialClassName="text-3xl"
                   />
                 </Link>
-                <h2 className="mt-5 text-2xl font-semibold tracking-tight break-words">{org?.name || 'LearnHouse'}</h2>
+                <h2 className="mt-5 text-2xl font-semibold tracking-tight break-words">{org?.name || 'Holistic'}</h2>
                 {displayMessage && (
                   <p className={cn('mt-1.5 text-[15px] leading-relaxed', light ? 'text-white/55' : 'text-neutral-600')}>
                     {displayMessage}

@@ -536,7 +536,7 @@ function CreateNewOrgPage() {
               <span className="hidden sm:inline">{t('hub_new.topBar.back')}</span>
             </Link>
             <div className="flex justify-center">
-              <img src="/lrn.svg" alt="LearnHouse" width={36} height={36} className="opacity-90 lh-dark-invert" />
+              <img src="/lrn.svg" alt="Holistic" width={36} height={36} className="opacity-90 lh-dark-invert" />
             </div>
             <div className="flex justify-end">
               {isAuthenticated && (

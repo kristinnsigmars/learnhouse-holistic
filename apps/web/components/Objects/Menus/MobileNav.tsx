@@ -364,9 +364,6 @@ function MobileMoreSheet({
               Icon={colorScheme === 'dark' ? Sun : Moon}
               label={colorScheme === 'dark' ? t('common.switch_to_light') : t('common.switch_to_dark')}
             />
-            {isAdmin && (
-              <SheetRow href="https://docs.learnhouse.app" external Icon={Book} label={t('common.help_menu.documentation')} />
-            )}
             {isAuthenticated && (
               <SheetRow
                 onClick={() => {

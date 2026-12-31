@@ -18,16 +18,10 @@ import { useMediaQuery } from 'usehooks-ts'
 import { useTranslation } from 'react-i18next'
 import useAdminStatus from '@components/Hooks/useAdminStatus'
 import {
-  Question,
-  Book,
-  Globe,
-  ChatCircleDots,
   SquaresFour,
   HouseSimple,
   CalendarDots,
 } from '@phosphor-icons/react'
-import { DiscordIcon } from '@components/Objects/Icons/DiscordIcon'
-import MobileAppButton from './MobileAppButton'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -59,10 +53,6 @@ const NotificationBell = dynamic(() => import('@components/Notifications/Notific
 
 // Only shows on demand (feedback button), so keep it out of every page's
 // initial bundle.
-const FeedbackModal = dynamic(
-  () => import('@components/Objects/Modals/FeedbackModal').then((m) => m.FeedbackModal),
-  { ssr: false }
-)
 
 export const OrgMenu = (props: any) => {
   const orgslug = props.orgslug
@@ -77,9 +67,7 @@ export const OrgMenu = (props: any) => {
   const { t } = useTranslation()
   const { rights } = useAdminStatus()
   const [logoBroken, setLogoBroken] = useState(false)
-  const [feedbackModalOpen, setFeedbackModalOpen] = useState(false)
   // Mounted on first open and kept, so the close animation and draft survive.
-  const [feedbackModalMounted, setFeedbackModalMounted] = useState(false)
   const { isVisible: isJoinBannerVisible } = useJoinBannerVisible()
   const { track } = useLHAnalytics()
 
@@ -214,14 +202,6 @@ export const OrgMenu = (props: any) => {
                 </TooltipProvider>
               </div>
             </AuthenticatedClientElement>
-            {/* Mobile app: org details and a QR code the LearnHouse app scans to connect */}
-            <div className="hidden lg:flex">
-              <MobileAppButton
-                org={org}
-                orgslug={orgslug}
-                className={`p-2 rounded-lg transition-colors ${colors.iconBtn}`}
-              />
-            </div>
             {/* Inbox: notifications and messages behind one button, one badge */}
             <AuthenticatedClientElement checkMethod="authentication">
               <div className="hidden lg:flex">
@@ -285,82 +265,6 @@ export const OrgMenu = (props: any) => {
               </div>
             )}
 
-            {/* Help Dropdown - Only visible to admins/maintainers/instructors */}
-            {session?.status === 'authenticated' && rights?.dashboard?.action_access && (
-              <div className="hidden lg:flex">
-                <DropdownMenu>
-                  <TooltipProvider delayDuration={0}>
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <DropdownMenuTrigger asChild>
-                          <button
-                            className={`p-2 rounded-lg transition-colors ${colors.iconBtn}`}
-                            aria-label={t('common.help')}
-                          >
-                            <Question size={20} weight="fill" />
-                          </button>
-                        </DropdownMenuTrigger>
-                      </TooltipTrigger>
-                      <TooltipContent side="bottom" className="text-xs">
-                        {t('common.help')}
-                      </TooltipContent>
-                    </Tooltip>
-                  </TooltipProvider>
-                  <DropdownMenuContent align="end" className="w-56">
-                    <DropdownMenuLabel className="flex items-center gap-2">
-                      <Question size={16} weight="fill" />
-                      <span>{t('common.help')}</span>
-                    </DropdownMenuLabel>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem asChild>
-                      <a
-                        href="https://docs.learnhouse.app"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2"
-                      >
-                        <Book size={16} weight="fill" />
-                        <span>{t('common.help_menu.documentation')}</span>
-                      </a>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <a
-                        href="https://learnhouse.app"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2"
-                      >
-                        <Globe size={16} weight="fill" />
-                        <span>{t('common.help_menu.website')}</span>
-                      </a>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <a
-                        href="http://learnhouse.to/discord"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2"
-                      >
-                        <DiscordIcon size={16} />
-                        <span>{t('common.help_menu.discord')}</span>
-                      </a>
-                    </DropdownMenuItem>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem
-                      onClick={() => {
-                        setFeedbackModalMounted(true)
-                        setFeedbackModalOpen(true)
-                      }}
-                      className="flex items-center gap-2"
-                    >
-                      <ChatCircleDots size={16} weight="fill" />
-                      <span>{t('common.help_menu.report_feedback')}</span>
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </div>
-            )}
-
             {session?.status === 'authenticated' && (
               <span aria-hidden className={`hidden lg:block w-px h-5 mx-1.5 bg-current opacity-15 ${colors.text}`} />
             )}
@@ -406,15 +310,6 @@ export const OrgMenu = (props: any) => {
       <MobileTabBar orgslug={orgslug} primaryColor={tabAccent} />
 
       {/* Feedback Modal */}
-      {feedbackModalMounted && (
-        <FeedbackModal
-          open={feedbackModalOpen}
-          onOpenChange={setFeedbackModalOpen}
-          theme="light"
-          userName={session?.data?.user?.username}
-          userEmail={session?.data?.user?.email}
-        />
-      )}
 
     </>
   )
@@ -424,7 +319,7 @@ const LearnHouseLogo = ({ logoFilter }: { logoFilter: string }) => {
   return (
     <Image
       src="/lrn-text.svg"
-      alt="LearnHouse logo"
+      alt="Holistic"
       width={133}
       height={40}
       style={{ height: 'auto', filter: logoFilter }}

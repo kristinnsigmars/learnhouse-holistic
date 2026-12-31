@@ -156,17 +156,6 @@ export default function NotificationSettings() {
             options={(['off', 'daily', 'weekly'] as const).map((k) => ({ key: k, label: t(`notifications.digest.${k}`) }))}
           />
         </div>
-        <div className="mt-4 flex items-start justify-between gap-6 border-t border-neutral-100 pt-4">
-          <div className="min-w-0">
-            <h3 className="text-sm font-semibold text-neutral-900">{t('notifications.push.title')}</h3>
-            <p className="mt-0.5 text-xs text-neutral-500">{t('notifications.push.description')}</p>
-          </div>
-          <Switch
-            checked={prefs.push_enabled}
-            onCheckedChange={(on) => save({ push_enabled: on }, (p) => ({ ...p, push_enabled: on }))}
-            aria-label={t('notifications.push.title')}
-          />
-        </div>
       </Panel>
       <CategoryMatrix
         title={t('notifications.settings_personal')}

@@ -382,7 +382,7 @@ export default function PreviewsTab() {
         <LinkPreviewVignette
           thumbnailUrl={thumbnailUrl}
           name={org?.name}
-          host={org?.slug ? `${org.slug}.learnhouse.io` : undefined}
+          host={org?.slug ? 'namskeid.holistic.is' : undefined}
           label={t('dashboard.organization.branding.vignettes.link_preview')}
         />
         <GalleryVignette items={galleryItems} label={t('dashboard.organization.branding.vignettes.gallery')} />

@@ -22,7 +22,7 @@ export function AuthLogoTile({ org, className = '', initialClassName = '' }: { o
           isWhiteLabel ? (
             <OrgInitial org={org} className={initialClassName} />
           ) : (
-            <img src="/lrn.svg" alt="LearnHouse" className="w-full h-full object-contain p-[22%]" />
+            <img src="/lrn.svg" alt="Holistic" className="w-full h-full object-contain p-[22%]" />
           )
         }
       />

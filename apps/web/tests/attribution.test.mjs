@@ -6,7 +6,7 @@ import { Window } from 'happy-dom'
 import attribution from '../scripts/attribution.js'
 import { COPYRIGHT, softwareNotice } from '../lib/copyright'
 
-const { FILES, MOUNTS, checkAttribution, sourceChecksum, writeGuard, writeReport } = attribution
+const { FILES, MOUNTS, checkAttribution, checksums, sourceChecksum, writeGuard, writeReport } = attribution
 const webDir = path.join(import.meta.dir, '..')
 const guard = fs.readFileSync(path.join(webDir, 'scripts', 'attribution-guard.js'), 'utf8')
 
@@ -15,7 +15,18 @@ afterEach(() => {
   while (cleanups.length) cleanups.pop()()
 })
 
-// A copy of just the files the check looks at.
+// holistic: this fork removes the badge on purpose (the notices are on /legal).
+// The lock stays as LearnHouse ships it, so builds report themselves modified.
+const FORK_CHANGES = [
+  'lib/branding.ts was changed',
+  'public/lrn-text.svg was changed',
+  'app/layout.tsx no longer has attributionScript()',
+  'components/Dashboard/Menus/SidebarFooter.tsx no longer has {COPYRIGHT}',
+  'components/Footers/LegalFooters.tsx no longer has {COPYRIGHT}',
+]
+
+// A copy of just the files the check looks at, made to pass it, so the check
+// itself can still be tested.
 function copyOfApp() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lh-attribution-'))
   cleanups.push(() => fs.rmSync(dir, { recursive: true, force: true }))
@@ -23,12 +34,14 @@ function copyOfApp() {
     fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true })
     fs.copyFileSync(path.join(webDir, file), path.join(dir, file))
   }
+  for (const { file, contains } of MOUNTS) fs.appendFileSync(path.join(dir, file), `\n// ${contains}\n`)
+  fs.writeFileSync(path.join(dir, 'scripts/attribution.lock.json'), JSON.stringify(checksums(dir)))
   return dir
 }
 
 describe('the badge checksums', () => {
-  test('match the files in the repository', () => {
-    expect(checkAttribution()).toEqual([])
+  test('differ from the repository only where this fork means to', () => {
+    expect(checkAttribution()).toEqual(FORK_CHANGES)
   })
 
   test('report a changed, a missing and an unmounted file', () => {
@@ -37,7 +50,7 @@ describe('the badge checksums', () => {
     fs.appendFileSync(path.join(dir, 'components/Objects/Watermark.tsx'), '\n// changed\n')
     fs.rmSync(path.join(dir, 'lib/branding.ts'))
     const layout = path.join(dir, MOUNTS[0].file)
-    fs.writeFileSync(layout, fs.readFileSync(layout, 'utf8').replace(MOUNTS[0].contains, 'null'))
+    fs.writeFileSync(layout, fs.readFileSync(layout, 'utf8').replaceAll(MOUNTS[0].contains, 'null'))
     expect(checkAttribution(dir)).toEqual([
       'components/Objects/Watermark.tsx was changed',
       'lib/branding.ts is missing',

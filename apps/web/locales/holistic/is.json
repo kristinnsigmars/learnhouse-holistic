@@ -1072,9 +1072,9 @@
     "image_subtitle_signup": "Stofnaðu aðgang og komdu fyrsta námskeiðinu þínu af stað á örfáum mínútum.",
     "image_subtitle_verify": "Staðfestu aðganginn til að geta hafist handa.",
     "image_title_forgot": "Endurstilltu lykilorðið þitt.",
-    "image_title_login": "Gaman að sjá þig aftur í LearnHouse.",
+    "image_title_login": "Gaman að sjá þig aftur í Holistic.",
     "image_title_reset": "Þetta er að verða komið.",
-    "image_title_signup": "Byrjaðu að kenna með LearnHouse.",
+    "image_title_signup": "Byrjaðu að kenna með Holistic.",
     "image_title_verify": "Staðfestu netfangið þitt.",
     "invite_code": "Boðskóði",
     "invite_code_invalid": "Boðskóðinn er ógildur",
@@ -1173,7 +1173,7 @@
     "password_strength": "Styrkur lykilorðs",
     "passwords_do_not_match": "Lykilorðin eru ekki eins",
     "photo_credit": "Ljósmynd eftir <photographer>{{name}}</photographer> á <unsplash>Unsplash</unsplash>",
-    "privacy_policy": "persónuverndarstefnu LearnHouse",
+    "privacy_policy": "persónuverndarstefnu Holistic",
     "proceed_to_login": "Fara í innskráningu",
     "rate_limited": "Of margar beiðnir",
     "rate_limited_message": "Þú hefur reynt of oft að skrá þig inn. Bíddu í nokkrar mínútur og reyndu aftur.",
@@ -1252,7 +1252,7 @@
       "user_canceled": "Þú hættir við innskráningu.",
       "user_creation_failed": "Ekki tókst að stofna aðgang. Hafðu samband við þjónustuver."
     },
-    "terms_of_service": "þjónustuskilmála LearnHouse",
+    "terms_of_service": "þjónustuskilmála Holistic",
     "terms_text": "Með því að halda áfram samþykkir þú",
     "token_exchange": {
       "errors": {
@@ -1478,7 +1478,7 @@
       "attach_image": "Hengja skjámynd við",
       "discord": "Discord",
       "documentation": "Leiðbeiningar",
-      "feedback_description": "Hjálpaðu okkur að bæta LearnHouse. Segðu okkur frá reynslu þinni, tilkynntu villu eða stingdu upp á nýjungum.",
+      "feedback_description": "Hjálpaðu okkur að bæta Holistic. Segðu okkur frá reynslu þinni, tilkynntu villu eða stingdu upp á nýjungum.",
       "feedback_placeholder": "Hvað liggur þér á hjarta?",
       "feedback_success": "Takk fyrir ábendinguna!",
       "feedback_title": "Senda ábendingu",
@@ -1489,7 +1489,7 @@
       "report_feedback": "Tilkynna vandamál eða senda ábendingu",
       "send_feedback": "Senda ábendingu",
       "sending": "Sendi…",
-      "website": "Vefur LearnHouse"
+      "website": "Vefur Holistic"
     },
     "hindi": "Hindí",
     "home": "Heim",
@@ -1698,7 +1698,7 @@
         },
         "current": "Áskriftin þín: {{plan}}",
         "custom_domains": {
-          "b1": "learn.yourschool.com í stað vefslóðar hjá LearnHouse",
+          "b1": "learn.yourschool.com í stað vefslóðar hjá Holistic",
           "b2": "SSL-skilríki fylgir og er endurnýjað sjálfkrafa",
           "b3": "Nemendur haldast innskráðir á léninu þínu",
           "title": "Kenndu á eigin léni"
@@ -2508,7 +2508,7 @@
       "title": "Athugaðu upplýsingarnar"
     },
     "version_mismatch": {
-      "description": "Ný útgáfa af LearnHouse kom út á meðan þessi síða var opin. Endurhladdu síðuna til að fá nýjustu útgáfuna.",
+      "description": "Ný útgáfa af Holistic kom út á meðan þessi síða var opin. Endurhladdu síðuna til að fá nýjustu útgáfuna.",
       "title": "Forritið var að uppfærast"
     }
   },
@@ -2791,7 +2791,7 @@
     "page_subtitle": "Allt sem gerst hefur á námskeiðunum þínum, í hópunum þínum og í skilaboðum.",
     "priority_any": "Allur forgangur",
     "push": {
-      "description": "Senda tilkynningar í LearnHouse-appið í símanum þínum.",
+      "description": "Senda tilkynningar í Holistic-appið í símanum þínum.",
       "title": "Tilkynningar í síma"
     },
     "retry": "Reyna aftur",
@@ -3400,7 +3400,7 @@
           "code_hint": "Sláðu inn sex stafa kóðann sem þú sérð í auðkenningarforritinu þínu núna.",
           "code_label": "Auðkenningarkóði",
           "codes_ack": "Ég hef vistað kóðana á öruggum stað.",
-          "codes_file_header": "Varakóðar fyrir tveggja þátta auðkenningu í LearnHouse. Hvern kóða má nota einu sinni.",
+          "codes_file_header": "Varakóðar fyrir tveggja þátta auðkenningu í Holistic. Hvern kóða má nota einu sinni.",
           "codes_low": "búðu til nýja kóða svo þú missir ekki aðgang.",
           "codes_once_body": "Vistaðu kóðana núna á öruggum stað. Ef þú missir aðgang að auðkenningarforritinu geturðu notað hvern kóða einu sinni til að skrá þig inn. Þegar þú ferð af þessari síðu geturðu ekki sótt kóðana aftur. Þá þarftu að búa til nýja.",
           "codes_once_title": "Þessir kóðar birtast aðeins í þetta eina sinn.",

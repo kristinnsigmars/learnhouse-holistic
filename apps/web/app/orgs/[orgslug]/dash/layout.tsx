@@ -4,7 +4,7 @@ import ClientAdminLayout from './ClientAdminLayout'
 import AdminStrings from '@components/Contexts/AdminStrings'
 
 export const metadata: Metadata = {
-  title: 'LearnHouse Dashboard',
+  title: 'Holistic Dashboard',
   robots: { index: false, follow: false },
 }
 

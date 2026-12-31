@@ -135,9 +135,17 @@ export function adminStringsReady(): boolean {
 
 i18n
   .use(initReactI18next)
+  // holistic: the product shows as Holistic in every string, English included.
+  .use({
+    type: 'postProcessor',
+    name: 'holisticBrand',
+    process: (value: unknown) =>
+      typeof value === 'string' ? value.replaceAll('LearnHouse', 'Holistic') : value,
+  } as any)
   .init({
     resources,
     lng: 'is',
+    postProcess: ['holisticBrand'],
     fallbackLng: 'en',
     ns: ['common'],
     defaultNS: 'common',

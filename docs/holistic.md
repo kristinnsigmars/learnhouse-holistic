@@ -28,3 +28,15 @@ this one holds only customer-facing keys so the studio stays English.
 
 `scripts/holistic/customer-keys.json` lists the keys per tier
 (`node scripts/holistic/customer-keys.mjs` regenerates it).
+
+## Branding
+
+Learners and staff see only Holistic. The LearnHouse name, copyright, licence,
+warranty statement and source link are on the public `/legal` page, linked from
+the org footer and the studio sidebar. Keep that page and its links.
+
+- Images under `apps/web/public/` keep upstream's file names, with Holistic art.
+- `lib/i18n.ts` shows "LearnHouse" as "Holistic" in every translated string,
+  so `en.json` is untouched. Hard-coded names are edited where they are.
+- Upstream's attribution check is left as shipped, so builds report themselves
+  as modified. That is expected.

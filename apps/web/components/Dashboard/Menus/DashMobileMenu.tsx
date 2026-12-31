@@ -171,11 +171,11 @@ function DashMobileMenu() {
             <div className="flex items-center gap-3 px-4">
               {(planMeetsRequirement(plan, 'standard') && hasOrgLogo(org)) || isWhiteLabelPlan(plan) ? (
                 <div className="h-10 w-10 rounded-xl overflow-hidden bg-white shrink-0">
-                  <OrgSquareLogo org={org} wideInsetClassName="p-0.5" fallback={isWhiteLabelPlan(plan) ? <OrgInitial org={org} className="text-sm" /> : <img src="/lrn.svg" alt="LearnHouse" className="w-full h-full object-contain p-1" />} />
+                  <OrgSquareLogo org={org} wideInsetClassName="p-0.5" fallback={isWhiteLabelPlan(plan) ? <OrgInitial org={org} className="text-sm" /> : <img src="/lrn.svg" alt="Holistic" className="w-full h-full object-contain p-1" />} />
                 </div>
               ) : (
                 <div className="h-10 w-10 flex items-center justify-center bg-white/[0.06] rounded-xl shrink-0">
-                  <img src="/lrn-dash.svg" alt="LearnHouse" className="h-5 w-5" style={{ filter: 'brightness(0) invert(1)' }} />
+                  <img src="/lrn-dash.svg" alt="Holistic" className="h-5 w-5" style={{ filter: 'brightness(0) invert(1)' }} />
                 </div>
               )}
               <div className="flex-1 min-w-0">
@@ -269,13 +269,10 @@ function DashMobileMenu() {
                   ))}
                 </div>
               )}
-              <SheetRow href="https://docs.learnhouse.app" external Icon={Book} label={t('common.help_menu.documentation')} />
-              <SheetRow href="http://learnhouse.to/discord" external Icon={DiscordIcon} label={t('common.help_menu.discord')} />
-              <SheetRow
-                Icon={ChatCircleDots}
-                label={t('common.help_menu.report_feedback')}
-                onClick={() => { close(); setFeedbackModalOpen(true) }}
-              />
+              {/* holistic: legal notices and the source offer. */}
+              <Link href="/legal" className="block ps-4 py-3 text-xs text-white/50 underline">
+                Source code &amp; license
+              </Link>
             </div>
 
             {/* User */}

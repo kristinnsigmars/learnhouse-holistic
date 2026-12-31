@@ -1,0 +1,24 @@
+# Still in is.json, but no learner page renders them since the LearnHouse
+# branding was removed. Kept so the translation file imports unchanged.
+auth.and
+auth.privacy_policy
+auth.terms_of_service
+auth.terms_text
+common.copyright
+common.help
+common.help_menu.attach_image
+common.help_menu.discord
+common.help_menu.documentation
+common.help_menu.feedback_description
+common.help_menu.feedback_placeholder
+common.help_menu.feedback_success
+common.help_menu.feedback_title
+common.help_menu.how_was_experience
+common.help_menu.reaction_happy
+common.help_menu.reaction_neutral
+common.help_menu.reaction_sad
+common.help_menu.report_feedback
+common.help_menu.send_feedback
+common.help_menu.sending
+common.help_menu.website
+common.powered_by

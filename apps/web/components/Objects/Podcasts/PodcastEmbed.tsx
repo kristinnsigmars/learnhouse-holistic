@@ -86,7 +86,7 @@ export default function PodcastEmbed({ podcastUuid, onUnavailable }: { podcastUu
             className="ms-auto flex shrink-0 items-center gap-1.5 self-start rounded-lg bg-neutral-50 px-2.5 py-1.5 text-[11px] font-semibold text-neutral-500 transition-colors hover:bg-neutral-100"
           >
             <span className="max-sm:hidden">{t('common.made_with')}</span>
-            <Image unoptimized src={lrnTextLogo} alt="LearnHouse" width={74} />
+            <Image unoptimized src={lrnTextLogo} alt="Holistic" width={74} />
           </a>
         )}
       </div>

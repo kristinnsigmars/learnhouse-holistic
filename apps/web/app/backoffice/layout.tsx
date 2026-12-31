@@ -12,8 +12,8 @@ export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: {
-    template: '%s | LearnHouse Backoffice',
-    default: 'LearnHouse Backoffice',
+    template: '%s | Holistic Backoffice',
+    default: 'Holistic Backoffice',
   },
 }
 
