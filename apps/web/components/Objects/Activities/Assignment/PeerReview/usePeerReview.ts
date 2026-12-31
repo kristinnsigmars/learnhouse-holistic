@@ -3,6 +3,7 @@ import { useCallback, useMemo } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import toast from 'react-hot-toast'
+import { formatDate } from '@/lib/format'
 import { useLHSession } from '@components/Contexts/LHSessionContext'
 import { queryKeys } from '@/lib/query/keys'
 import { getPeerReviewMe, type PeerReviewLearnerState, type PeerReviewPrompt } from '@services/courses/peerReview'
@@ -75,9 +76,11 @@ export function useFormatDate() {
     (at: Date, hasTime: boolean) => {
       const locale = i18n.language || 'en'
       try {
-        return hasTime
-          ? at.toLocaleString(locale, { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
-          : at.toLocaleDateString(locale, { year: 'numeric', month: 'short', day: 'numeric' })
+        return formatDate(at, locale, {
+          dateStyle: undefined,
+          year: 'numeric', month: 'short', day: 'numeric',
+          ...(hasTime ? { hour: '2-digit', minute: '2-digit' } : {}),
+        })
       } catch {
         return at.toDateString()
       }

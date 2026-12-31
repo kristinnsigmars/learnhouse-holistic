@@ -3,7 +3,7 @@ import { isAIGrading, useAssignmentSubmission, useAssignmentTaskSubmissions } fr
 import { useCourse } from '@components/Contexts/CourseContext';
 import { useOrg } from '@components/Contexts/OrgContext';
 import { getAssignmentSolutionFileDir, getTaskRefFileDir } from '@services/media/media';
-import { intlLocale } from '@/lib/intl';
+import { formatDate } from '@/lib/format';
 import TaskFileObject from 'app/orgs/[orgslug]/dash/assignments/[assignmentuuid]/_components/TaskEditor/Subs/TaskTypes/TaskFileObject';
 import TaskQuizObject from 'app/orgs/[orgslug]/dash/assignments/[assignmentuuid]/_components/TaskEditor/Subs/TaskTypes/TaskQuizObject'
 import TaskFormObject from 'app/orgs/[orgslug]/dash/assignments/[assignmentuuid]/_components/TaskEditor/Subs/TaskTypes/TaskFormObject'
@@ -99,12 +99,11 @@ function AssignmentStudentActivity() {
   const dueDateLabel = useMemo(() => {
     const parsed = parseDueDate(dueDateRaw);
     if (!parsed) return dueDateRaw ?? '';
-    const locale = intlLocale(i18n.language);
-    return parsed.hasTime
-      ? parsed.at.toLocaleString(locale, {
-          year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit',
-        })
-      : parsed.at.toLocaleDateString(locale, { year: 'numeric', month: 'short', day: 'numeric' });
+    return formatDate(parsed.at, i18n.language, {
+      dateStyle: undefined,
+      year: 'numeric', month: 'short', day: 'numeric',
+      ...(parsed.hasTime ? { hour: '2-digit', minute: '2-digit' } : {}),
+    });
   }, [dueDateRaw, i18n.language]);
 
   const tasks: any[] = useMemo(() => (assignments ? sortTasksByOrder(assignments?.assignment_tasks) : []), [assignments])

@@ -4,6 +4,7 @@ import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { CalendarClock, Hourglass, Link2, ListChecks, PlayCircle, TimerOff } from 'lucide-react'
 import { DripLockReason, timeUntil } from '@/lib/drip'
+import { formatDate } from '@/lib/format'
 
 type DripInfo = {
   drip_reason?: DripLockReason | string | null
@@ -37,7 +38,7 @@ export function useDripLabel() {
         detail: closed
           ? t('course.drip.closed_on', {
               defaultValue: 'closed {{date}}',
-              date: closed.toLocaleDateString(locale, { month: 'short', day: 'numeric' }),
+              date: formatDate(closed, locale, { dateStyle: undefined, month: 'short', day: 'numeric' }),
             })
           : null,
       }
@@ -45,7 +46,7 @@ export function useDripLabel() {
     if (info.drip_unlock_at) {
       const date = new Date(info.drip_unlock_at)
       const { days, hours } = timeUntil(date)
-      const when = date.toLocaleDateString(locale, { weekday: 'short', month: 'short', day: 'numeric' })
+      const when = formatDate(date, locale, { dateStyle: undefined, weekday: 'short', month: 'short', day: 'numeric' })
       const detail =
         days > 0
           ? t('course.drip.in_days', { defaultValue: 'in {{count}} days', count: days })
@@ -69,7 +70,7 @@ export function DripIcon({ reason, size = 12 }: { reason?: string | null; size?:
 /** "Open until Nov 20": an open chapter that the schedule closes again later. */
 export function DripUntilBadge({ closesAt, className }: { closesAt: string; className?: string }) {
   const { t, i18n } = useTranslation()
-  const date = new Date(closesAt).toLocaleDateString(i18n.language || 'en', { month: 'short', day: 'numeric' })
+  const date = formatDate(new Date(closesAt), i18n.language || 'en', { dateStyle: undefined, month: 'short', day: 'numeric' })
   return (
     <span
       data-testid="drip-until-badge"
