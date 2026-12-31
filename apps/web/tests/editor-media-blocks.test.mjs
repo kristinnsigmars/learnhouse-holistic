@@ -53,6 +53,9 @@ const VIEWS = {
   quoteBlock: (await import(`${MEDIA}views/QuoteBlockView.tsx`)).default,
 };
 
+// holistic: these assert the upstream English strings; learners default to Icelandic.
+await (await import("../lib/i18n.ts")).default.changeLanguage("en");
+
 const fixtures = JSON.parse(readFileSync(new URL("./fixtures/editor-blocks/media-blocks.json", import.meta.url), "utf8"));
 const EVERY = fixtures.find((f) => f.name === "every-media-block").content;
 const DEFAULTS = fixtures.find((f) => f.name === "defaults").content;
@@ -626,7 +629,7 @@ describe("StaticCanva", () => {
     try {
       const el = await mount(doc(EVERY.content[5]), ".lh-stat");
       const shown = () => [...el.querySelectorAll(".lh-stat [aria-hidden]")].map((n) => n.textContent);
-      expect(shown()).toEqual(["0%", "0,0/5", "~0"]);
+      expect(shown()).toEqual(["0%", "0.0/5", "~0"]);
       // Screen readers always get the real value.
       expect(el.querySelector(".lh-stat .sr-only").textContent).toBe("92%");
       await act(async () => observed([{ isIntersecting: true }]));
@@ -642,7 +645,7 @@ describe("StaticCanva", () => {
     for (let i = 0; i < 100 && el.querySelectorAll(".lh-file-card a").length < 2; i++) await flush();
     const [pdf, sheet] = el.querySelectorAll(".lh-file-card");
     expect(pdf.textContent).toContain("Field guide.pdf");
-    expect(pdf.textContent).toContain("PDF · 2,4 MB");
+    expect(pdf.textContent).toContain("PDF · 2.4 MB");
     expect(pdf.textContent).toContain("Print it before the trip.");
     expect(pdf.querySelector("a").getAttribute("href")).toContain("/dynamic/blocks/pdfBlock/block_pdf/file_pdf.pdf");
     expect(pdf.querySelector("a").getAttribute("aria-label")).toBe("Download Field guide.pdf");

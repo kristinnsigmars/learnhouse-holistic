@@ -44,6 +44,9 @@ const S = await import(`${LAYOUT}shared.tsx`);
 const { layoutExtensions, layoutLabels } = await import(`${LAYOUT}index.ts`);
 const { layoutSlashItems } = await import(`${LAYOUT}slashItems.tsx`);
 
+// holistic: these assert the upstream English strings; learners default to Icelandic.
+await (await import("../lib/i18n.ts")).default.changeLanguage("en");
+
 const fixtures = JSON.parse(readFileSync(new URL("./fixtures/editor-blocks/layout-blocks.json", import.meta.url), "utf8"));
 const EVERY = fixtures.find((f) => f.name === "every-layout-block").content;
 const DEFAULTS = fixtures.find((f) => f.name === "defaults-and-nesting").content;
