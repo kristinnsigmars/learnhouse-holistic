@@ -12,6 +12,7 @@ from src.routers import editor_templates as editor_templates_router_module
 from src.routers import editor_variables as editor_variables_router_module
 from src.routers import dev, trail, users, auth, orgs, roles, search
 from src.routers import mfa as mfa_router_module
+from src.routers import holistic_staff_sso
 from src.routers import monitoring
 from src.routers import nudges as nudges_router_module
 from src.routers import stream
@@ -115,6 +116,8 @@ v1_router.include_router(
     ],
 )
 v1_router.include_router(auth.router, prefix="/auth", tags=["auth"])
+# holistic: staff sign-in from the Mínar síður admin (404 unless configured).
+v1_router.include_router(holistic_staff_sso.router, prefix="/holistic", tags=["holistic"])
 # Two-factor: enrollment/management plus the /auth/login/mfa challenge.
 v1_router.include_router(mfa_router_module.router, prefix="/auth", tags=["auth"])
 # Signing a television in from a phone.

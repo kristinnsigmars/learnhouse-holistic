@@ -15,16 +15,27 @@ A fork of [LearnHouse](https://github.com/learnhouse/learnhouse) release 2.0.1
 | P5 | No `localhost` CORS origins outside development mode |
 | P6 | Translation tooling in `scripts/holistic/` |
 | P7 | `railway.json` and this file |
+| P8 | One-click staff sign-in from the Mínar síður admin (`/api/v1/holistic/staff-sso`) |
 
 ## Staff sign-in
 
 - https://namskeid.holistic.is/login?staff=1
 - https://namskeid.holistic.is/account/security?staff=1
 
+## One-click staff sign-in (P8)
+
+The members app sends staff to `/api/v1/holistic/staff-sso?t=<token>` with a 60-second,
+single-use token signed with the shared secret. Only allowlisted addresses that are Admin
+or Maintainer of the default organization get a session; two-step login still applies.
+API tokens still cannot sign staff in.
+
 ## Settings added by the fork
 
 `HOLISTIC_LOGIN_REDIRECT_URL`: where learners without a session are sent from
 `/login`, `/signup` and `/forgot`. Unset means upstream behaviour.
+
+`HOLISTIC_STAFF_SSO_SECRET` (32+ characters, the same value as in the members app) and
+`HOLISTIC_STAFF_SSO_EMAILS` (comma list): both needed for P8, otherwise the route answers 404.
 
 ## Rebuild
 
@@ -34,7 +45,7 @@ Web checks: `cd apps/web && bun install --frozen-lockfile && bun run build && bu
 
 ## Upgrading
 
-Take the new upstream tag and cherry-pick P1 to P7. Then run
+Take the new upstream tag and cherry-pick P1 to P8. Then run
 `node scripts/holistic/customer-keys.mjs` and `node scripts/holistic/check-is.mjs --tiers T1,T2`
 to find new and removed strings. Translations: see `docs/holistic.md`.
 
