@@ -43,6 +43,13 @@ elif [ "$APP_UID" = 0 ]; then
     echo "WARNING: LEARNHOUSE_RUN_AS_ROOT is set, so the web app, API and collab server run as root."
 fi
 
+# holistic: one-off course fixes (publish lessons, open SKJOL/AUKAEFNI, Anna, test learner).
+# Runs only when HOLISTIC_COURSE_FIX=on; safe to run again. Never stops the start.
+if [ "${HOLISTIC_COURSE_FIX:-}" = "on" ]; then
+    echo "HOLISTIC_FIX running course fixes"
+    (cd /app/api && run-as-learnhouse /app/api/.venv/bin/python holistic_course_fix.py) || echo "HOLISTIC_FIX script exited with an error"
+fi
+
 # Start the services
 # Use server-wrapper.js for runtime environment variable injection
 # --kill-timeout is how long each one gets to finish when the container stops
