@@ -2,7 +2,7 @@
 // page, linked from the org footer; the interface carries no other LearnHouse brand.
 
 import { expect, test } from 'bun:test'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { decideRoute } from '../lib/routing/decideRoute.ts'
 import { brandsEmbeddedPages, showLearnHouseBranding } from '../lib/branding.ts'
 import i18n, { adminI18n } from '../lib/i18n.ts'
@@ -46,7 +46,17 @@ test('no plan or edition shows the badge, and its guard script is not loaded', (
     expect(showLearnHouseBranding({}, plan)).toBe(false)
     expect(brandsEmbeddedPages(plan)).toBe(false)
   }
-  expect(read('app/layout.tsx')).not.toContain('attributionScript')
+  for (const file of ['app/layout.tsx', 'lib/headScripts.ts']) {
+    expect(read(file)).not.toContain('attributionScript')
+  }
+})
+
+test('no badge guard is written, served or loaded', () => {
+  for (const file of ['scripts/attribution-guard.js', 'public/attribution.js']) {
+    expect(existsSync(new URL(`../${file}`, import.meta.url))).toBe(false)
+  }
+  expect(read('server-wrapper.js')).not.toContain('attribution')
+  expect(read('next.config.js')).not.toContain('writeGuard')
 })
 
 test('translated strings name the product Holistic', () => {

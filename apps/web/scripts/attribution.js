@@ -22,7 +22,6 @@ const path = require('path')
 
 const WEB_DIR = path.join(__dirname, '..')
 const LOCK = path.join('scripts', 'attribution.lock.json')
-const GUARD = path.join('scripts', 'attribution-guard.js')
 
 const FILES = [
   'components/Hooks/useLearnHouseBranding.ts',
@@ -131,15 +130,7 @@ function writeReport(webDir = WEB_DIR, problems = checkAttribution(webDir)) {
   return report
 }
 
-/** Writes public/attribution.js, the served copy of attribution-guard.js. */
-function writeGuard(webDir = WEB_DIR) {
-  const source = read(webDir, GUARD)
-  if (source === null) return false
-  writePublic(webDir, 'attribution.js', source)
-  return true
-}
-
-module.exports = { FILES, MOUNTS, checkAttribution, checksums, sourceChecksum, writeGuard, writeReport }
+module.exports = { FILES, MOUNTS, checkAttribution, checksums, sourceChecksum, writeReport }
 
 if (require.main === module) {
   if (process.argv.includes('--write')) {

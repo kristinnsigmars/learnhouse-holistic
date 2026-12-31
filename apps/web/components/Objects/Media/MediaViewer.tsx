@@ -167,7 +167,7 @@ export default function MediaViewer({
     return (
       <iframe
         src={fileUrl}
-        title={name || 'PDF document'}
+        title={name || t('activities.edit_modal.pdf_document')}
         className={`w-full ${maxHeightClass} h-[70vh] rounded-xl border border-gray-200 bg-white`}
       />
     )

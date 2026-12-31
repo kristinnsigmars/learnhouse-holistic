@@ -25077,6 +25077,9 @@
     "interrupted": "توقفت بسبب إعادة تحميل الصفحة"
   },
   "errors": {
+    "technical_details": "التفاصيل التقنية",
+    "copy_details": "نسخ",
+    "details_copied": "تم النسخ",
     "default_title": "حدث أمر غير متوقع",
     "default_description": "واجهنا خطأً. تم تسجيله تلقائيًا؛ وغالبًا ما تنفع إعادة المحاولة أو العودة إلى الصفحة الرئيسية.",
     "actions": {

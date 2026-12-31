@@ -39,13 +39,9 @@ try {
     fs.mkdirSync(publicDir, { recursive: true });
   }
   const scriptPath = path.join(publicDir, 'runtime-config.js');
-  // Loads the badge guard for a page whose layout doesn't (it runs only once).
-  const guard =
-    "addEventListener('load',function(){if(window.__lhAttribution)return;" +
-    "var s=document.createElement('script');s.src='/attribution.js';document.head.appendChild(s)});";
   fs.writeFileSync(
     scriptPath,
-    `window.__RUNTIME_CONFIG__ = ${JSON.stringify(runtimeConfig)};\n${guard}`,
+    `window.__RUNTIME_CONFIG__ = ${JSON.stringify(runtimeConfig)};`,
     'utf8'
   );
 } catch {

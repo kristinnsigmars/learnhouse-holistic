@@ -53,8 +53,3 @@ export function themeInitScript(): string | null {
 export function translateGuardScript(): string | null {
   return read('translate-guard.js')
 }
-
-// Written by scripts/attribution.js on each dev start and build.
-export function attributionScript(): string | null {
-  return read('attribution.js')
-}

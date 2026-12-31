@@ -22,10 +22,13 @@ import {
   Wrench,
 } from 'lucide-react'
 import React, { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
-// Presentation only: no router, no auth, no i18n. That's what lets the root
-// `global-error` boundary (which renders outside every provider) share the
-// exact same screen as the in-app boundaries.
+// Presentation only: no router, no auth, and no provider needed. That's what
+// lets the root `global-error` boundary (which renders outside every provider)
+// share the exact same screen as the in-app boundaries.
+// holistic: the labels here are translated; without an i18n instance
+// useTranslation returns the English default passed to t().
 
 type Tone = 'rose' | 'amber' | 'sky' | 'violet' | 'slate'
 
@@ -123,6 +126,7 @@ export function ErrorActionRows({ main, quiet }: { main: React.ReactNode[]; quie
 export function ErrorDetails({ rows }: { rows: [string, React.ReactNode][] }) {
   const [open, setOpen] = useState(false)
   const [copied, setCopied] = useState(false)
+  const { t } = useTranslation()
   const present = rows.filter(([, value]) => value !== undefined && value !== null && value !== '')
   if (present.length === 0) return null
 
@@ -146,7 +150,7 @@ export function ErrorDetails({ rows }: { rows: [string, React.ReactNode][] }) {
           className="inline-flex items-center gap-1 text-xs font-medium text-gray-400 hover:text-gray-700 transition-colors"
         >
           <ChevronDown size={14} className={`transition-transform ${open ? '' : '-rotate-90 rtl:rotate-90'}`} />
-          <span>Technical details</span>
+          <span>{t('errors.technical_details', 'Technical details')}</span>
         </button>
         {open && (
           <button
@@ -155,7 +159,7 @@ export function ErrorDetails({ rows }: { rows: [string, React.ReactNode][] }) {
             className="inline-flex items-center gap-1 text-xs font-medium text-gray-400 hover:text-gray-700 transition-colors"
           >
             {copied ? <Check size={13} /> : <Copy size={13} />}
-            <span>{copied ? 'Copied' : 'Copy'}</span>
+            <span>{copied ? t('errors.details_copied', 'Copied') : t('errors.copy_details', 'Copy')}</span>
           </button>
         )}
       </div>

@@ -67,11 +67,13 @@ const turbopackRoot =
   }
 }
 
-// The "Made with LearnHouse" badge: write its browser guard and compare its
-// files with the shipped checksums (scripts/attribution.js). A changed badge
-// never stops the build; it is reported here and marks the build as modified.
+// Compare the badge files with the shipped checksums (scripts/attribution.js).
+// A change never stops the build; it is reported here and marks the build as
+// modified.
+// holistic: this fork has no badge guard. Earlier builds wrote one to
+// public/attribution.js, so a leftover copy is deleted rather than shipped.
+require('fs').rmSync(require('path').join(__dirname, 'public', 'attribution.js'), { force: true })
 const attribution = require('./scripts/attribution')
-attribution.writeGuard(__dirname)
 const attributionProblems = attribution.checkAttribution(__dirname)
 attribution.writeReport(__dirname, attributionProblems)
 if (attributionProblems.length) {
@@ -169,7 +171,7 @@ const nextConfig = {
         ],
       },
       {
-        source: '/:file(dir-init\\.js|embed-bg\\.js|attribution\\.js)',
+        source: '/:file(dir-init\\.js|embed-bg\\.js)',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=3600, stale-while-revalidate=86400' },
         ],

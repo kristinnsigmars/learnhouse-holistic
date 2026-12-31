@@ -1292,6 +1292,12 @@
     "welcome_back": "Gaman að sjá þig aftur",
     "wrong_email_password": "Netfang eða lykilorð er rangt."
   },
+  "background_tasks": {
+    "clear": "Hreinsa",
+    "in_progress": "Í vinnslu: {{count}}",
+    "interrupted": "Rofnaði þegar síðan var endurhlaðin",
+    "tasks": "Verk í vinnslu"
+  },
   "banner": {
     "join_organization": "Skráðu þig á námsvefinn",
     "to_access_features": "til að fá aðgang að öllum eiginleikum.",
@@ -2157,6 +2163,15 @@
     "upvote_reply": "Greiða atkvæði með þessu svari",
     "vote_failed": "Atkvæðið þitt vistaðist ekki. Reyndu aftur."
   },
+  "contributions": {
+    "course": {
+      "edits_one": "Samþykktar breytingar: {{count}}",
+      "edits_other": "Samþykktar breytingar: {{count}}",
+      "names_more_one": "{{names}} og {{count}} til viðbótar",
+      "names_more_other": "{{names}} og {{count}} til viðbótar",
+      "title": "Bætt af samfélaginu"
+    }
+  },
   "course": {
     "accessDenied": "Ekki tókst að opna námskeiðið",
     "activity_locked_hint": "Skráðu þig inn eða gakktu í réttan notendahóp til að fá aðgang.",
@@ -2422,6 +2437,48 @@
     "you_own_this_course": "Þú átt þetta námskeið",
     "you_own_this_course_description": "Þú hefur keypt námskeiðið og hefur fullan aðgang að öllu efninu."
   },
+  "dashboard": {
+    "nav": {
+      "top_navigation": "Aðalvalmynd"
+    }
+  },
+  "editor": {
+    "blocks": {
+      "image_block": {
+        "download_image": "Hlaða mynd niður",
+        "expand_image": "Stækka mynd",
+        "viewer_title": "Myndaskoðari"
+      },
+      "pdf_block": {
+        "document_title": "PDF-skjal",
+        "download_pdf": "Hlaða PDF niður",
+        "expand_pdf": "Stækka PDF-skjal",
+        "no_pdf": "Ekkert PDF-skjal til staðar"
+      },
+      "video_block": {
+        "expand_video": "Stækka myndband",
+        "player_title": "Myndbandsspilari"
+      },
+      "web_preview_block": {
+        "embedded_preview": "Innfelld vefsíða",
+        "preview_alt": "Forskoðun vefsíðu",
+        "visit_site": "Opna vefsíðu",
+        "website_preview": "Forskoðun vefsíðu"
+      }
+    },
+    "blocks_v2": {
+      "collapse": "Loka",
+      "expand": "Opna",
+      "image_linked": "Þessi vefur leyfir ekki afritun og því er myndin sótt í gegnum hlekkinn.",
+      "toggle_untitled": "Nánar",
+      "transcript": "Uppskrift af hljóði"
+    }
+  },
+  "embed": {
+    "not_supported_description": "Það þarf innskráningu til að sjá þessa kennslustund og því er ekki hægt að fella hana inn.",
+    "not_supported_title": "Þessi kennslustund er ekki studd hér",
+    "visit_activity": "Opna kennslustundina"
+  },
   "emoji_picker": {
     "activity": "Íþróttir og afþreying",
     "flags": "Fánar",
@@ -2520,14 +2577,39 @@
       "report": "Tilkynna vandann",
       "signing_out": "Skrái þig út…"
     },
+    "copy_details": "Afrita",
     "default_description": "Villa kom upp og var skráð sjálfkrafa. Oftast hjálpar að reyna aftur eða fara á forsíðuna.",
     "default_title": "Eitthvað óvænt gerðist",
+    "details_copied": "Afritað",
     "org_not_found": {
       "description": "Sláðu inn heiti námsvefsins til að fara á innskráningarsíðuna.",
       "help": "Veistu ekki hvað námsvefurinn heitir? Hafðu samband við stjórnanda.",
       "placeholder": "namsvefurinn-minn",
       "redirecting": "Flyt þig áfram…",
       "title": "Sláðu inn heiti námsvefsins"
+    },
+    "technical_details": "Tæknilegar upplýsingar"
+  },
+  "groups": {
+    "menu": {
+      "all": "Sjá alla hópana mína",
+      "manages": "Hópar sem þú stýrir",
+      "member_of": "Hópar sem þú ert í",
+      "title": "Hóparnir mínir"
+    }
+  },
+  "landing": {
+    "countdown": {
+      "days": "Dagar",
+      "hours": "Klst.",
+      "minutes": "Mín.",
+      "seconds": "Sek."
+    },
+    "pricing": {
+      "from": "frá",
+      "per_month": "á mánuði",
+      "per_year": "á ári",
+      "subscription": "áskrift"
     }
   },
   "learner": {
@@ -2538,6 +2620,50 @@
       "offer_count_one": "{{count}} valkostur í boði",
       "offer_count_other": "{{count}} valkostir í boði",
       "updated": "Uppfært {{when}}"
+    }
+  },
+  "library": {
+    "copy_link": "Afrita hlekk",
+    "link_copied": "Hlekkurinn var afritaður",
+    "link_copy_error": "Ekki tókst að afrita hlekkinn",
+    "no_access": "Þú hefur ekki aðgang að þessari skrá.",
+    "open": "Opna",
+    "untitled": "Án titils"
+  },
+  "media": {
+    "audio": {
+      "skip_back": "Spóla 15 sek. til baka",
+      "skip_forward": "Spóla 15 sek. áfram"
+    },
+    "description": "Lýsing",
+    "download": "Hlaða niður",
+    "embed": "Fella inn",
+    "embedded_media": "Innfellt efni",
+    "media_uploaded_error": "Ekki tókst að bæta skránni við",
+    "media_uploaded_success": "Skránni var bætt við",
+    "name": "Heiti",
+    "name_required": "Það vantar heiti",
+    "open_pdf": "Opna PDF",
+    "upload": "Hlaða upp",
+    "upload_file": "Hlaða upp skrá",
+    "upload_hint": "Myndir, myndbönd, hljóð, PDF, Office-skjöl og ZIP",
+    "upload_media": "Hlaða upp efni",
+    "uploading_media": "Hleð upp…"
+  },
+  "mfa": {
+    "policy": {
+      "banner_message": "{{org}} krefst tveggja þátta auðkenningar. Dagar til stefnu til að setja hana upp: {{days}}.",
+      "banner_message_one_day": "{{org}} krefst tveggja þátta auðkenningar. Þú hefur 1 dag til að setja hana upp.",
+      "banner_message_overdue": "{{org}} krefst tveggja þátta auðkenningar og fresturinn er liðinn. Virkjaðu hana hér fyrir neðan til að fá aðgang aftur.",
+      "banner_message_today": "{{org}} krefst tveggja þátta auðkenningar. Þú þarft að setja hana upp í dag.",
+      "blocked_description": "Frestur sem {{org}} gaf til að virkja tveggja þátta auðkenningu er liðinn. Til að halda áfram að nota {{org}} skaltu bæta seinni auðkenningu við aðganginn þinn. Það tekur aðeins mínútu.",
+      "blocked_scope_note": "Þetta á aðeins við um {{org}}. Aðrir námsvefir þínir verða ekki fyrir áhrifum.",
+      "blocked_title": "Tveggja þátta auðkenning er nauðsynleg",
+      "set_up_2fa": "Setja upp tveggja þátta auðkenningu",
+      "set_up_now": "Setja upp núna",
+      "sign_in_required_default": "Þú þarft að skrá þig inn á þennan námsvef til að halda áfram.",
+      "sign_in_to_org": "Skrá inn á þennan námsvef",
+      "signed_in_as": "Innskráning: {{email}}"
     }
   },
   "mobile_nav": {
@@ -2828,15 +2954,50 @@
     "unread": "Ólesið",
     "view_all": "Sjá allar tilkynningar"
   },
+  "org": {
+    "inactive": "Þessi námsvefur er ekki lengur virkur"
+  },
   "pagination": {
     "next": "Næsta",
     "previous": "Fyrri",
     "showing_page": "Síða {{current}} af {{total}}"
   },
+  "paths": {
+    "course_count_one": "{{count}} námskeið",
+    "course_count_other": "{{count}} námskeið",
+    "part_of_paths": "Hluti af námsleið",
+    "progress_short": "Námskeið: {{done}}/{{total}}"
+  },
+  "payments": {
+    "free_preview": "Ókeypis sýnishorn",
+    "paid_lesson": "Gegn gjaldi"
+  },
+  "play_activity": {
+    "learner": {
+      "missing_title": "Þessi æfing er ekki lengur í boði",
+      "status_pending": "Þú þarft að standast æfinguna til að ljúka",
+      "status_pending_short": "Standist til að ljúka",
+      "unavailable": "Þessi æfing er ekki í boði",
+      "unavailable_body": "Þú getur merkt hana lokið til að halda áfram.",
+      "unavailable_done": "Þú merktir þessa kennslustund lokið."
+    },
+    "needs_enterprise": "Þessi æfing er ekki í boði á þessum vef"
+  },
   "rich_text": {
     "code": "Kóði",
     "link": "Hlekkur",
     "math": "Stærðfræði (LaTeX)"
+  },
+  "roles": {
+    "custom_role": "Sérsniðið hlutverk",
+    "role_admin": "STJÓRNANDI",
+    "role_admin_desc": "Full stjórn á vefnum og allar heimildir",
+    "role_instructor": "KENNARI",
+    "role_instructor_desc": "Getur sýslað með eigið efni",
+    "role_maintainer": "UMSJÓN",
+    "role_maintainer_desc": "Umsjón með víðtækum heimildum",
+    "role_user": "NOTANDI",
+    "role_user_desc": "Nemandi með lesaðgang"
   },
   "search": {
     "course": "Námskeið",
@@ -3001,6 +3162,41 @@
       "view_all_type_one": "Sjá niðurstöðu ({{count}}) í flokknum {{type}}",
       "view_all_type_other": "Sjá allar niðurstöður ({{count}}) í flokknum {{type}}"
     }
+  },
+  "shortcuts": {
+    "back_to_course": "Aftur í námskeiðið",
+    "collapse_chapters": "Loka öllum köflum",
+    "continue_course": "Halda áfram þar sem frá var horfið",
+    "exit_focus": "Hætta í einbeitingarham",
+    "expand_chapters": "Opna alla kafla",
+    "go_to": "Fara á: {{page}}",
+    "groups": {
+      "global": "Alls staðar",
+      "navigation": "Fara á",
+      "page": "Á þessari síðu"
+    },
+    "help": "Hjálp",
+    "help_subtitle": "Ýttu á ? hvar sem er til að opna þetta yfirlit.",
+    "help_title": "Flýtilyklar",
+    "mark_complete": "Merkja kennslustund lokið",
+    "new_discussion": "Ný umræða",
+    "next_chapter": "Næsti kafli",
+    "next_item": "Næsta atriði",
+    "next_lesson": "Næsta kennslustund",
+    "next_page": "Næsta síða",
+    "open_help": "Flýtilyklar",
+    "open_item": "Opna valið atriði",
+    "open_search": "Leita",
+    "or": "eða",
+    "palette_actions": "Aðgerðir",
+    "play_pause": "Spila eða gera hlé á myndbandi",
+    "play_pause_podcast": "Spila eða gera hlé á hlaðvarpi",
+    "previous_chapter": "Fyrri kafli",
+    "previous_item": "Fyrra atriði",
+    "previous_lesson": "Fyrri kennslustund",
+    "previous_page": "Fyrri síða",
+    "start_course": "Hefja námskeið",
+    "toggle_focus": "Kveikja eða slökkva á einbeitingarham"
   },
   "time": {
     "days_ago": "fyrir {{count}} dögum",

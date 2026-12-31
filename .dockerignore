@@ -27,6 +27,9 @@ apps/api/logs
 # This image is always the community build
 apps/*/ee
 
+# holistic: the removed badge guard, left over from an earlier local build
+apps/web/public/attribution.js
+
 # Tests and demos
 apps/e2e
 apps/*/tests

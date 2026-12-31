@@ -23437,6 +23437,9 @@
     "interrupted": "Interrupted by a page reload"
   },
   "errors": {
+    "technical_details": "Technical details",
+    "copy_details": "Copy",
+    "details_copied": "Copied",
     "default_title": "Something unexpected happened",
     "default_description": "We ran into an error. It's been logged automatically; retrying or heading home usually helps.",
     "actions": {

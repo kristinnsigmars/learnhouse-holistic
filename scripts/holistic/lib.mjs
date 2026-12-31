@@ -43,6 +43,67 @@ export const TIERS = {
   T3: ['communities'],
 }
 
+// Learner-screen keys in sections that are otherwise studio or optional
+// features, listed one by one so the rest of those sections stays out.
+const LEARNER_EXTRAS = [
+  'library.open',
+  'library.untitled',
+  'library.copy_link',
+  'library.link_copied',
+  'library.link_copy_error',
+  'library.no_access',
+  'payments.paid_lesson',
+  'payments.free_preview',
+  'roles.custom_role',
+  'roles.role_admin',
+  'roles.role_admin_desc',
+  'roles.role_maintainer',
+  'roles.role_maintainer_desc',
+  'roles.role_instructor',
+  'roles.role_instructor_desc',
+  'roles.role_user',
+  'roles.role_user_desc',
+  'dashboard.nav.top_navigation',
+  'editor.blocks.image_block.viewer_title',
+  'editor.blocks.image_block.expand_image',
+  'editor.blocks.image_block.download_image',
+  'editor.blocks.video_block.player_title',
+  'editor.blocks.video_block.expand_video',
+  'editor.blocks.pdf_block.no_pdf',
+  'editor.blocks.pdf_block.document_title',
+  'editor.blocks.pdf_block.expand_pdf',
+  'editor.blocks.pdf_block.download_pdf',
+  'editor.blocks.web_preview_block.website_preview',
+  'editor.blocks.web_preview_block.embedded_preview',
+  'editor.blocks.web_preview_block.visit_site',
+  'editor.blocks.web_preview_block.preview_alt',
+  'editor.blocks_v2.collapse',
+  'editor.blocks_v2.expand',
+  'editor.blocks_v2.image_linked',
+  'editor.blocks_v2.toggle_untitled',
+  'editor.blocks_v2.transcript',
+  'paths.progress_short',
+  'paths.course_count_one',
+  'paths.course_count_other',
+  'paths.part_of_paths',
+  'play_activity.needs_enterprise',
+  'play_activity.learner.unavailable',
+  'play_activity.learner.status_pending',
+  'play_activity.learner.status_pending_short',
+  'play_activity.learner.missing_title',
+  'play_activity.learner.unavailable_body',
+  'play_activity.learner.unavailable_done',
+  'groups.menu.title',
+  'groups.menu.member_of',
+  'groups.menu.manages',
+  'groups.menu.all',
+  'contributions.course.title',
+  'contributions.course.names_more_one',
+  'contributions.course.names_more_other',
+  'contributions.course.edits_one',
+  'contributions.course.edits_other',
+]
+
 const section = (key) => key.split('.')[0]
 
 /**
@@ -58,6 +119,7 @@ export function customerKeys() {
   const pool = [...new Set([...core, ...time, ...readLines('retired-keys.txt')])]
   const tiers = Object.fromEntries(Object.entries(TIERS).map(([tier, sections]) =>
     [tier, pool.filter((k) => sections.includes(section(k))).sort()]))
+  tiers.T1 = [...new Set([...tiers.T1, ...LEARNER_EXTRAS])].sort()
   const listed = new Set(Object.values(TIERS).flat())
   const unlisted = [...new Set(core.map(section))].filter((s) => !listed.has(s)).sort()
   return { tiers, unlisted }

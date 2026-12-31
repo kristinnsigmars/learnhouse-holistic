@@ -8,7 +8,7 @@
  */
 
 import dayjs from 'dayjs'
-import 'dayjs/locale/is'
+import isLocale from 'dayjs/locale/is'
 import relativeTime from 'dayjs/plugin/relativeTime'
 import { baseCode } from './direction'
 import { intlLocale, parseApiDate } from './intl'
@@ -16,6 +16,8 @@ import { intlLocale, parseApiDate } from './intl'
 export { canonicalTag, intlLocale, parseApiDate } from './intl'
 
 dayjs.extend(relativeTime)
+// holistic: "fyrir 2 klukkustundum", without dayjs's trailing "síðan".
+dayjs.locale({ ...isLocale, relativeTime: { ...isLocale.relativeTime, past: 'fyrir %s' } }, undefined, true)
 // holistic: the interface is always Icelandic.
 dayjs.locale('is')
 

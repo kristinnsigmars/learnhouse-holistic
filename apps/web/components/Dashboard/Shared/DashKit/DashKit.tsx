@@ -7,6 +7,7 @@ import { Breadcrumbs } from '@components/Objects/Breadcrumbs/Breadcrumbs'
 import Modal from '@components/Objects/StyledElements/Modal/Modal'
 import AskAtlasButton from '@ee/components/Atlas/AskAtlasButton'
 import { parseApiDate } from '@/lib/intl'
+import { formatDate, formatRelative as formatRelativeWords } from '@/lib/format'
 
 // The dashboard look first built for assignments, shared so every dashboard
 // page reads as one set: soft white cards, neutral greys, rounded-xl
@@ -546,6 +547,8 @@ export function formatRelative(value: string | null | undefined, locale: string)
   if (isNaN(time)) return null
   const seconds = Math.round((time - Date.now()) / 1000)
   const abs = Math.abs(seconds)
+  // holistic: Chrome has no Icelandic Intl data and would answer in English.
+  if (locale === 'is') return abs < 86400 * 30 ? formatRelativeWords(date, locale) : formatDate(date, locale)
   const rtf = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' })
   if (abs < 60) return rtf.format(seconds, 'second')
   if (abs < 3600) return rtf.format(Math.round(seconds / 60), 'minute')

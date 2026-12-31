@@ -49,5 +49,8 @@ Take the new upstream tag and cherry-pick P1 to P8. Then run
 `node scripts/holistic/customer-keys.mjs` and `node scripts/holistic/check-is.mjs --tiers T1,T2`
 to find new and removed strings. Translations: see `docs/holistic.md`.
 
-Do not edit the files upstream checksums (see `scripts/attribution.js`), and keep
-the "Made with LearnHouse" badge: the licence notice requires it.
+This fork shows no "Made with LearnHouse" badge and has removed the script that
+re-added it (`scripts/attribution-guard.js`). The notices are on `/legal`; keep it.
+Upstream's `NOTICE` and `apps/web/AGENTS.md` say the badge should stay: that is the
+owner's call to confirm with LearnHouse. Leave `scripts/attribution.js` and its lock
+file as they are, so builds keep reporting themselves as modified.
