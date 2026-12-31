@@ -3666,5 +3666,8 @@
     "required": "Áskilið",
     "title_required": "Fyrirsögn vantar",
     "too_long": "Hámarksfjöldi stafa er {{max}}"
+  },
+  "ai": {
+    "ask_ai": "Spyrja gervigreind"
   }
 }
