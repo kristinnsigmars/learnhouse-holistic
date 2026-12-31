@@ -50,6 +50,12 @@ if [ "${HOLISTIC_COURSE_FIX:-}" = "on" ]; then
     (cd /app/api && run-as-learnhouse /app/api/.venv/bin/python holistic_course_fix.py) || echo "HOLISTIC_FIX script exited with an error"
 fi
 
+# holistic: read-only staff sign-in check. Runs only when HOLISTIC_STAFF_CHECK=on.
+if [ "${HOLISTIC_STAFF_CHECK:-}" = "on" ]; then
+    echo "HOLISTIC_STAFF running staff check"
+    (cd /app/api && run-as-learnhouse /app/api/.venv/bin/python holistic_staff_check.py) || echo "HOLISTIC_STAFF script exited with an error"
+fi
+
 # Start the services
 # Use server-wrapper.js for runtime environment variable injection
 # --kill-timeout is how long each one gets to finish when the container stops
