@@ -46,14 +46,13 @@ try:
         cur.execute("""select coalesce(a.extra_metadata->>'holistic_kind','?') as kind,
                               coalesce((a.extra_metadata->>'holistic_native')::boolean,false) as native,
                               a.published, count(*)
-                       from activity a join chapter ch on ch.id = a.chapter_id
+                       from activity a join chapteractivity ca on ca.activity_id = a.id join chapter ch on ch.id = ca.chapter_id
                        where ch.course_id = %s group by 1,2,3 order by 1,2,3""", (cid,))
         for kind, native, pub, n in cur.fetchall():
             log("before", intake, "kind", kind, "native", native, "published", pub, "count", n)
 
         cur.execute("""update activity a set published = true
-                       from chapter ch
-                       where ch.id = a.chapter_id and ch.course_id = %s
+                       where a.course_id = %s
                          and a.extra_metadata ? 'holistic_key'
                          and not coalesce((a.extra_metadata->>'holistic_native')::boolean, false)
                          and coalesce(a.extra_metadata->>'holistic_kind','') not in ('rating', 'review', 'questionnaire', 'assignment')
@@ -69,7 +68,7 @@ try:
                 cur.execute("update chapter set drip_rule = %s where id = %s", (json.dumps(new), chid))
                 log("chapter opened", intake, key)
 
-        cur.execute("""select a.published, count(*) from activity a join chapter ch on ch.id = a.chapter_id
+        cur.execute("""select a.published, count(*) from activity a join chapteractivity ca on ca.activity_id = a.id join chapter ch on ch.id = ca.chapter_id
                        where ch.course_id = %s group by 1 order by 1""", (cid,))
         for pub, n in cur.fetchall():
             log("after", intake, "published", pub, "count", n)
