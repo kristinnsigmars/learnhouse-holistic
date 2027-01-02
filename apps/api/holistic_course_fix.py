@@ -3,7 +3,7 @@ Idempotent. Prints counts only (plus whether Anna and the test learner are in th
 - publish every migrated lesson except the native ones (rating/review/questionnaire/assignment)
 - SKJOL and AUKAEFNI chapters: release on a past date so enrolled learners can open them before the start
 - make sure both courses are published
-- add Anna (anna@holistic.is) to the Blodsykurstjornun cohort group until 2027-05-17
+- add Anna (anna@holistic.is) to the Blodsykurstjornun cohort group until 2027-05-24
 - remove the test learner (holisticbots+hi143b@...) from the cohort groups and clear its sync want
 - report counts
 """
@@ -88,14 +88,14 @@ try:
         if m:
             log("anna already in group", "expires", m[1])
             if m[1] is not None:
-                cur.execute("update usergroupuser set expires_at = %s where id = %s", ("2027-05-17T00:00:00+00:00", m[0]))
+                cur.execute("update usergroupuser set expires_at = %s where id = %s", ("2027-05-24T00:00:00+00:00", m[0]))
         else:
             cur.execute("select org_id from usergroup where id = %s", (gid,))
             org_id = cur.fetchone()[0]
             cur.execute("select 1 from userorganization where user_id = %s and org_id = %s", (anna_id, org_id))
             in_org = cur.fetchone() is not None
             cur.execute("""insert into usergroupuser (usergroup_id, user_id, org_id, creation_date, update_date, expires_at)
-                           values (%s, %s, %s, now()::text, now()::text, %s)""", (gid, anna_id, org_id, "2027-05-17T00:00:00+00:00"))
+                           values (%s, %s, %s, now()::text, now()::text, %s)""", (gid, anna_id, org_id, "2027-05-24T00:00:00+00:00"))
             log("anna added to group", "in_org", in_org)
     else:
         log("anna account found", bool(row), "group found", bool(gid))

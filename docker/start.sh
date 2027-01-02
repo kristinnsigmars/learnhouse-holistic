@@ -56,6 +56,14 @@ if [ "${HOLISTIC_STAFF_CHECK:-}" = "on" ]; then
     (cd /app/api && run-as-learnhouse /app/api/.venv/bin/python holistic_staff_check.py) || echo "HOLISTIC_STAFF script exited with an error"
 fi
 
+# holistic: move the Blodsykurstjornun 2027-01 start to 24 Jan 2027 (group access to 24 May).
+# Runs only when HOLISTIC_BLODSYKUR_2027_01_24=on, after the course fixes above so they
+# cannot undo it. Safe to run again. Never stops the start.
+if [ "${HOLISTIC_BLODSYKUR_2027_01_24:-}" = "on" ]; then
+    echo "HOLISTIC_BLODSYKUR moving the course start to 2027-01-24"
+    (cd /app/api && run-as-learnhouse /app/api/.venv/bin/python holistic_blodsykur_2027_01_24.py) || echo "HOLISTIC_BLODSYKUR script exited with an error"
+fi
+
 # Start the services
 # Use server-wrapper.js for runtime environment variable injection
 # --kill-timeout is how long each one gets to finish when the container stops
